@@ -4,7 +4,7 @@
 <!-- 《数智人文方法与实践》第14章 参考实现：单文件，双击即可在浏览器打开（需联网加载 Leaflet 与 OpenStreetMap 底图）。
      换成自己的项目：只需替换下方 <script id="data" type="text/csv"> 中的 CSV。
      必需列：order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type
-     可选列：valence（+1/0/-1，有此列时曲线画“正负×强度”）、media_url
+     可选列：valence（+1/0/-1，有此列时曲线画“正负×强度”）、sentiment（-3～+3）、joy,trust,fear,surprise,sadness,disgust,anger,anticipation（Plutchik八种基本情绪，各0—3，有这些列时显示雷达图）、media_url
      坐标系：WGS 84（EPSG:4326）。不要直接粘贴高德/百度坐标（GCJ-02/BD-09），否则点位会偏移数百米。 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -23,29 +23,29 @@ aside h2{font-size:19px;margin:4px 0}.meta{font-size:13px;color:#53646b}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 @media(max-width:760px){.main{grid-template-columns:1fr;height:auto}#map{height:55vh}aside{border-left:0}}
 </style></head><body>
-<header><h1 id="ttl">跟着徐霞客游天台：《游天台山日记》动态情感地图（1613年5月19日—27日）</h1><p>坐标为今地参考点的教学近似值（WGS 84），需核验；虚线为按日记顺序连接的示意行程；情感为对原文语气的教学编码。</p></header>
+<header><h1 id="ttl">跟着徐霞客游天台：《游天台山日记》动态情感地图（1613年5月19日—27日）</h1><p>点“▶ 播放”，行迹逐段画出，情感曲线与八情绪雷达同步变化。坐标为今地参考点的教学近似值（WGS 84），需核验；连线为示意；情感为对原文语气的教学编码。</p></header>
 <div class="main"><div id="map"></div><aside id="card"></aside></div>
 <div class="bar"><button id="prev">‹ 上一个</button><button id="play">▶ 播放</button><input type="range" id="rng" min="0" value="0"><button id="next">下一个 ›</button></div>
 <svg id="curve" aria-label="情感强度曲线"></svg>
 <script id="data" type="text/csv">
-order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type,valence,quote
-1,三月晦（1613-05-19）,宁海西门,29.29,121.43,宁海西门·喜悦,雲散日朗，人意山光，俱有喜態。今地：宁波市宁海县城（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,已核,示意,1,雲散日朗，人意山光，俱有喜態
-2,三月晦（1613-05-19）,梁隍山,29.25,121.3,梁隍山·惊惧,聞此於菟夾道，月傷數十人。今地：宁海县西部梁皇山一带（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,待考,示意,-1,聞此於菟夾道，月傷數十人
-3,四月初一（1613-05-20）,松門嶺,29.23,121.22,松門嶺·赞叹,翠叢中山鵑映發，令人攀歷忘苦。今地：宁海—天台交界山岭（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,2,候选,示意,1,翠叢中山鵑映發，令人攀歷忘苦
-4,四月初一（1613-05-20）,筋竹庵,29.23,121.14,筋竹庵·平静,又十五里，飯於筋竹庵。今地：天台县石梁镇筋竹一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,1,候选,示意,0,又十五里，飯於筋竹庵
-5,四月初一（1613-05-20）,彌陀庵,29.25,121.1,彌陀庵·艰辛,深山荒寂，泉轟風動，路絕旅人。今地：天台山北麓山坳（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,艰辛,2,待考,示意,-1,深山荒寂，泉轟風動，路絕旅人
-6,四月初二（1613-05-21）,天封寺,29.25,121.09,天封寺·喜悦,聞明星滿天，喜不成寐。今地：天台县华顶山下（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,候选,示意,1,聞明星滿天，喜不成寐
-7,四月初三（1613-05-22）,華頂,29.25,121.11,華頂·赞叹,四山回映，琪花玉樹，玲瓏彌望。今地：天台山主峰华顶（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,四山回映，琪花玉樹，玲瓏彌望
-8,四月初三（1613-05-22）,石樑（上、下方廣）,29.26,121.06,石樑（上、下方廣）·赞叹,仰視石樑飛瀑，忽在天際。今地：石梁飞瀑（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,仰視石樑飛瀑，忽在天際
-9,四月初三（1613-05-22）,斷橋、珠簾水,29.27,121.07,斷橋、珠簾水·喜悦,余赤足跳草莽中，揉木緣崖。今地：石梁附近溪谷瀑布群（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,待考,示意,1,余赤足跳草莽中，揉木緣崖
-10,四月初四（1613-05-23）,石樑（過梁）,29.26,121.06,石樑（過梁）·惊惧,下瞰深潭，毛骨俱悚。今地：石梁飞瀑·石梁（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,候选,示意,-1,下瞰深潭，毛骨俱悚
-11,四月初四（1613-05-23）,萬年寺,29.22,121.01,萬年寺·平静,鶴巢於上，傳聲嘹嚦。今地：天台县万年寺（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,2,候选,示意,1,鶴巢於上，傳聲嘹嚦
-12,四月初四（1613-05-23）,國清寺,29.17,121.04,國清寺·喜悦,與雲峰相見，如遇故知。今地：天台县国清寺（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,已核,示意,1,與雲峰相見，如遇故知
-13,四月初五（1613-05-24）,明岩,29.08,120.83,明岩·赞叹,青松紫蕊……可稱奇絕。今地：天台县街头镇寒明岩一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,青松紫蕊……可稱奇絕
-14,四月初六（1613-05-25）,寒岩,29.07,120.82,寒岩·惊惧,壁上鑿孔以行……神魄為動。今地：天台县街头镇寒岩（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,3,候选,示意,-1,壁上鑿孔以行……神魄為動
-15,四月初六（1613-05-25）,桃源、坪頭潭,29.12,120.95,桃源、坪頭潭·失望,信桃源誤人也。今地：天台县桃源一带（具体待考）（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,2,待考,示意,-1,信桃源誤人也
-16,四月初七（1613-05-26）,瓊台、雙闕,29.19,121.01,瓊台、雙闕·赞叹,勝已一日盡矣。今地：天台县琼台仙谷（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,勝已一日盡矣
-17,四月初八（1613-05-27）,赤城,29.16,121.05,赤城·失望,所謂玉京洞、金錢池、洗腸井，俱無甚奇。今地：天台县赤城山（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,1,已核,示意,-1,所謂玉京洞、金錢池、洗腸井，俱無甚奇
+order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type,valence,quote,sentiment,joy,trust,fear,surprise,sadness,disgust,anger,anticipation
+1,三月晦（1613-05-19）,宁海西门,29.29,121.43,宁海西门·喜悦,雲散日朗，人意山光，俱有喜態。今地：宁波市宁海县城（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,已核,示意,1,雲散日朗，人意山光，俱有喜態,3,3,1,0,0,0,0,0,2
+2,三月晦（1613-05-19）,梁隍山,29.25,121.3,梁隍山·惊惧,聞此於菟夾道，月傷數十人。今地：宁海县西部梁皇山一带（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,待考,示意,-1,聞此於菟夾道，月傷數十人,-2,0,0,2,0,0,0,0,0
+3,四月初一（1613-05-20）,松門嶺,29.23,121.22,松門嶺·赞叹,翠叢中山鵑映發，令人攀歷忘苦。今地：宁海—天台交界山岭（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,2,候选,示意,1,翠叢中山鵑映發，令人攀歷忘苦,2,2,0,0,1,0,0,0,1
+4,四月初一（1613-05-20）,筋竹庵,29.23,121.14,筋竹庵·平静,又十五里，飯於筋竹庵。今地：天台县石梁镇筋竹一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,1,候选,示意,0,又十五里，飯於筋竹庵,0,0,1,0,0,0,0,0,0
+5,四月初一（1613-05-20）,彌陀庵,29.25,121.1,彌陀庵·艰辛,深山荒寂，泉轟風動，路絕旅人。今地：天台山北麓山坳（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,艰辛,2,待考,示意,-1,深山荒寂，泉轟風動，路絕旅人,-2,0,0,1,0,1,0,0,0
+6,四月初二（1613-05-21）,天封寺,29.25,121.09,天封寺·喜悦,聞明星滿天，喜不成寐。今地：天台县华顶山下（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,候选,示意,1,聞明星滿天，喜不成寐,3,3,0,0,0,0,0,0,3
+7,四月初三（1613-05-22）,華頂,29.25,121.11,華頂·赞叹,四山回映，琪花玉樹，玲瓏彌望。今地：天台山主峰华顶（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,四山回映，琪花玉樹，玲瓏彌望,3,2,0,0,3,0,0,0,0
+8,四月初三（1613-05-22）,石樑（上、下方廣）,29.26,121.06,石樑（上、下方廣）·赞叹,仰視石樑飛瀑，忽在天際。今地：石梁飞瀑（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,仰視石樑飛瀑，忽在天際,3,2,0,0,3,0,0,0,0
+9,四月初三（1613-05-22）,斷橋、珠簾水,29.27,121.07,斷橋、珠簾水·喜悦,余赤足跳草莽中，揉木緣崖。今地：石梁附近溪谷瀑布群（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,待考,示意,1,余赤足跳草莽中，揉木緣崖,2,2,0,0,1,0,0,0,2
+10,四月初四（1613-05-23）,石樑（過梁）,29.26,121.06,石樑（過梁）·惊惧,下瞰深潭，毛骨俱悚。今地：石梁飞瀑·石梁（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,候选,示意,-1,下瞰深潭，毛骨俱悚,-2,0,0,3,2,0,0,0,0
+11,四月初四（1613-05-23）,萬年寺,29.22,121.01,萬年寺·平静,鶴巢於上，傳聲嘹嚦。今地：天台县万年寺（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,2,候选,示意,1,鶴巢於上，傳聲嘹嚦,2,1,1,0,0,0,0,0,0
+12,四月初四（1613-05-23）,國清寺,29.17,121.04,國清寺·喜悦,與雲峰相見，如遇故知。今地：天台县国清寺（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,已核,示意,1,與雲峰相見，如遇故知,2,2,3,0,0,0,0,0,1
+13,四月初五（1613-05-24）,明岩,29.08,120.83,明岩·赞叹,青松紫蕊……可稱奇絕。今地：天台县街头镇寒明岩一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,青松紫蕊……可稱奇絕,3,2,0,0,3,0,0,0,0
+14,四月初六（1613-05-25）,寒岩,29.07,120.82,寒岩·惊惧,壁上鑿孔以行……神魄為動。今地：天台县街头镇寒岩（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,3,候选,示意,-1,壁上鑿孔以行……神魄為動,-3,0,0,3,1,0,0,0,0
+15,四月初六（1613-05-25）,桃源、坪頭潭,29.12,120.95,桃源、坪頭潭·失望,信桃源誤人也。今地：天台县桃源一带（具体待考）（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,2,待考,示意,-1,信桃源誤人也,-2,0,0,0,0,1,0,2,0
+16,四月初七（1613-05-26）,瓊台、雙闕,29.19,121.01,瓊台、雙闕·赞叹,勝已一日盡矣。今地：天台县琼台仙谷（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,勝已一日盡矣,3,3,0,0,2,0,0,0,0
+17,四月初八（1613-05-27）,赤城,29.16,121.05,赤城·失望,所謂玉京洞、金錢池、洗腸井，俱無甚奇。今地：天台县赤城山（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,1,已核,示意,-1,所謂玉京洞、金錢池、洗腸井，俱無甚奇,-1,0,0,0,0,1,2,0,0
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -56,7 +56,7 @@ function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.lengt
  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
  if(f||row.length){row.push(f);rows.push(row)}const h=rows.shift().map(s=>s.trim().replace(/^﻿/,''));
  return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))}
-const E=parseCSV(document.getElementById('data').textContent.trim()).map(e=>({...e,lat:+e.lat,lng:+e.lng,intensity:+e.intensity||1,valence:e.valence===undefined||e.valence===''?null:+e.valence}))
+const E=parseCSV(document.getElementById('data').textContent.trim()).map(e=>({...e,lat:+e.lat,lng:+e.lng,intensity:+e.intensity||1,p8:['joy','trust','fear','surprise','sadness','disgust','anger','anticipation'].map(k=>+e[k]||0),valence:e.valence===undefined||e.valence===''?null:+e.valence}))
  .filter(e=>isFinite(e.lat)&&isFinite(e.lng)).sort((a,b)=>(+a.order||0)-(+b.order||0));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ---------- 2. 情感配色（可按自己的编码手册修改） ----------
@@ -65,29 +65,58 @@ const col=e=>COLORS[e.emotion]||'#888';
 // ---------- 3. 地图 ----------
 const map=L.map('map',{worldCopyJump:true});
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
-const markers=E.map((e,i)=>L.circleMarker([e.lat,e.lng],{radius:4+2*e.intensity,color:'#fff',weight:1.5,fillColor:col(e),fillOpacity:.9}).addTo(map).on('click',()=>go(i)).bindTooltip(esc(e.title)));
-for(let i=1;i<E.length;i++){const a=E[i-1],b=E[i];L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b5733a',weight:2,opacity:.7,dashArray:b.route_type==='实证'?null:'6 6'}).addTo(map)}
-map.fitBounds(L.latLngBounds(E.map(e=>[e.lat,e.lng])).pad(0.1));
-const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COLORS).filter(([k])=>E.some(e=>e.emotion===k)).map(([k,v])=>`<div><i style="background:${v}"></i>${esc(k)}</div>`).join('')+'<div>实线＝实证路段；虚线＝示意</div>';return d};lg.addTo(map);
-// ---------- 4. 卡片、时间轴、曲线联动 ----------
-let cur=0,timer=null;const rng=document.getElementById('rng');rng.max=E.length-1;
-function go(i){cur=Math.max(0,Math.min(E.length-1,i));const e=E[cur];rng.value=cur;
- markers.forEach((m,k)=>m.setStyle({weight:k===cur?4:1.5,color:k===cur?'#b5733a':'#fff'}));
+const markers=E.map((e,i)=>L.circleMarker([e.lat,e.lng],{radius:4+2*e.intensity,color:'#fff',weight:1.5,fillColor:col(e),fillOpacity:.9}).addTo(map).on('click',()=>{stop();go(i)}).bindTooltip(esc(e.title)));
+const LL=E.map(e=>[e.lat,e.lng]);
+const fut=L.polyline(LL,{color:'#9aaeb2',weight:1.5,opacity:.6,dashArray:'4 6'}).addTo(map);
+const done=L.polyline([],{color:'#b5733a',weight:3.5,opacity:.95,dashArray:'8 5',lineCap:'round'}).addTo(map);
+const trav=L.circleMarker(LL[0],{radius:8,color:'#fff',weight:2.5,fillColor:'#b5733a',fillOpacity:1,opacity:0,interactive:false}).addTo(map);
+map.fitBounds(L.latLngBounds(LL).pad(0.1));
+const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COLORS).filter(([k])=>E.some(e=>e.emotion===k)).map(([k,v])=>`<div><i style="background:${v}"></i>${esc(k)}</div>`).join('')+'<div>橙色虚线＝已走过（示意）；灰线＝未到</div>';return d};lg.addTo(map);
+// ---------- 4. 动态行迹：地图、卡片、情感曲线、八情绪雷达同步 ----------
+const HAS8=E.some(e=>e.p8.some(v=>v>0));
+const P8N=['喜悦','信任','恐惧','惊奇','悲伤','厌恶','愤怒','期待'],P8C=['#d08a2c','#5f9a4f','#2c6b4f','#2f8fb0','#3b5b9a','#7d5aa0','#c0392b','#e07b39'];
+const V=E.some(e=>e.valence!==null);const val=e=>e.sentiment!==undefined&&e.sentiment!==''?+e.sentiment:(V?(e.valence||0)*e.intensity:e.intensity);
+let cur=0,playing=false,timer=null,anim=null;const rng=document.getElementById('rng');rng.max=E.length-1;
+const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+function drawState(k,t){/* k：当前节点；t：前往下一节点的进度 0—1 */
+ const pts=LL.slice(0,k+1);if(t>0&&k+1<E.length)pts.push(lerp(LL[k],LL[k+1],t));done.setLatLngs(pts);fut.setLatLngs(LL.slice(k));
+ if(t>0&&k+1<E.length){trav.setLatLng(pts[pts.length-1]);trav.setStyle({opacity:1,fillOpacity:1})}else trav.setStyle({opacity:0,fillOpacity:0});
+ markers.forEach((m,n)=>m.setStyle({fillOpacity:n<=k?.95:.25,opacity:n<=k?1:.4,weight:n===k&&t===0?4:1.5,color:n===k&&t===0?'#b5733a':'#fff'}));
+ drawCurve(k,t);drawRadar(k,t)}
+function go(i){cur=Math.max(0,Math.min(E.length-1,i));const e=E[cur];rng.value=cur;drawState(cur,0);
  map.flyTo([e.lat,e.lng],Math.max(map.getZoom(),4),{duration:.8});
  document.getElementById('card').innerHTML=`<p class="meta">${cur+1}/${E.length} · ${esc(e.date_text)}</p><h2>${esc(e.title)}</h2>
  <p><span class="chip" style="background:${col(e)}">${esc(e.emotion)} · ${e.intensity}</span><span class="chip" style="background:#53646b">${esc(e.certainty)}</span><span class="chip" style="background:#53646b">${esc(e.route_type)}</span></p>
- <p>${esc(e.text)}</p><p class="meta">地点：${esc(e.place)}（${e.lat}, ${e.lng}）<br>依据：${esc(e.source)}</p>${e.media_url?`<p class="meta"><a href="${esc(e.media_url)}" target="_blank" rel="noopener">查看配图（许可待核）</a></p>`:''}`;drawCurve()}
-function drawCurve(){const s=document.getElementById('curve'),W=s.clientWidth,H=s.clientHeight,L0=30,R=12,T=12,B=18;
- const V=E.some(e=>e.valence!==null),val=e=>V?(e.valence||0)*e.intensity:e.intensity,ticks=V?[-3,0,3]:[1,2,3],lo=ticks[0],hi=ticks[2];
+ <p>${esc(e.text)}</p><p class="meta">地点：${esc(e.place)}（${e.lat}, ${e.lng}）<br>依据：${esc(e.source)}</p>${e.media_url?`<p class="meta"><a href="${esc(e.media_url)}" target="_blank" rel="noopener">查看配图（许可待核）</a></p>`:''}<div id="radar"></div>`;drawRadar(cur,0)}
+function drawCurve(k=cur,t=0){const s=document.getElementById('curve'),W=s.clientWidth,H=s.clientHeight,L0=30,R=12,T=12,B=18;
+ const ticks=(V||E.some(e=>e.sentiment))?[-3,0,3]:[1,2,3],lo=ticks[0],hi=ticks[2];
  const x=i=>L0+(W-L0-R)*(E.length>1?i/(E.length-1):.5),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
- s.innerHTML=ticks.map(v=>`<line x1="${L0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3ecec"/><text x="${L0-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#53646b">${v>0&&V?'+'+v:v}</text>`).join('')+
- `<polyline fill="none" stroke="#b8d0d2" stroke-width="2" points="${E.map((e,i)=>x(i)+','+y(val(e))).join(' ')}"/>`+
- E.map((e,i)=>`<circle data-i="${i}" cx="${x(i)}" cy="${y(val(e))}" r="${i===cur?7:4}" fill="${col(e)}" stroke="${i===cur?'#b5733a':'#fff'}" stroke-width="${i===cur?3:1}" style="cursor:pointer"/>`).join('')}
-document.getElementById('curve').addEventListener('click',ev=>{const c=ev.target.closest('circle');if(c)go(+c.dataset.i)});
-document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
-rng.oninput=()=>go(+rng.value);
-document.getElementById('play').onclick=function(){if(timer){clearInterval(timer);timer=null;this.textContent='▶ 播放';return}this.textContent='❚❚ 暂停';timer=setInterval(()=>{if(cur>=E.length-1){clearInterval(timer);timer=null;document.getElementById('play').textContent='▶ 播放';return}go(cur+1)},2500)};
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-new ResizeObserver(drawCurve).observe(document.getElementById('curve'));go(0);
+ const g=E.slice(0,k+1).map((e,i)=>[x(i),y(val(e))]);let tip=g[g.length-1];
+ if(t>0&&k+1<E.length){tip=[x(k)+(x(k+1)-x(k))*t,y(val(E[k]))+(y(val(E[k+1]))-y(val(E[k])))*t];g.push(tip)}
+ const base=y(Math.max(lo,Math.min(hi,0)));
+ s.innerHTML=ticks.map(v=>`<line x1="${L0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3ecec"/><text x="${L0-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#53646b">${v>0&&lo<0?'+'+v:v}</text>`).join('')+
+ `<polyline fill="none" stroke="#cfdcdd" stroke-width="1.5" stroke-dasharray="3 4" points="${E.map((e,i)=>x(i)+','+y(val(e))).join(' ')}"/>`+
+ `<polygon points="${x(0)},${base} ${g.map(p=>p.join(',')).join(' ')} ${tip[0]},${base}" fill="#b5733a" opacity=".12"/>`+
+ `<polyline fill="none" stroke="#b5733a" stroke-width="2.6" stroke-linejoin="round" points="${g.map(p=>p.join(',')).join(' ')}"/>`+
+ `<line x1="${tip[0]}" x2="${tip[0]}" y1="${T}" y2="${H-B}" stroke="#b5733a" stroke-dasharray="2 3"/>`+
+ E.map((e,i)=>`<circle data-i="${i}" cx="${x(i)}" cy="${y(val(e))}" r="${i===k&&t===0?7:4}" fill="${col(e)}" opacity="${i<=k?1:.3}" stroke="${i===k&&t===0?'#b5733a':'#fff'}" stroke-width="${i===k&&t===0?3:1}" style="cursor:pointer"/>`).join('')+
+ (t>0?`<circle cx="${tip[0]}" cy="${tip[1]}" r="6" fill="#b5733a" stroke="#fff" stroke-width="2"/>`:'')}
+function drawRadar(k,t){const box=document.getElementById('radar');if(!box)return;const a=E[k],b=(t>0&&k+1<E.length)?E[k+1]:a;const sv=val(a)+(val(b)-val(a))*t,r=Math.round(sv*10)/10;
+ let h=`<p class="meta" style="margin-top:12px"><b>情感极性</b> <b style="color:${r>0?'#176870':r<0?'#c0392b':'#53646b'}">${r>0?'+':''}${r}</b>（−3～+3）</p>`;
+ if(HAS8){const v=a.p8.map((x,n)=>x+(b.p8[n]-x)*t);const cx=130,cy=108,R=74,ang=n=>-Math.PI/2+n*Math.PI/4,pt=(n,q)=>[cx+q*Math.cos(ang(n)),cy+q*Math.sin(ang(n))];const c=col(t>.5?b:a);
+  h+=`<svg viewBox="0 0 260 220" style="width:100%;max-width:280px;display:block;margin:auto" role="img" aria-label="八种基本情绪雷达图">`+[1,2,3].map(l=>`<polygon points="${P8N.map((_,n)=>pt(n,R*l/3).join(',')).join(' ')}" fill="none" stroke="#dfe9ea"/>`).join('')+
+  P8N.map((nm,n)=>{const [x,y]=pt(n,R),[lx,ly]=pt(n,R+16);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dfe9ea"/><text x="${lx}" y="${ly+4}" font-size="12" text-anchor="middle" fill="${P8C[n]}" font-weight="${v[n]>.5?700:400}">${nm}</text>`}).join('')+
+  `<polygon points="${v.map((x,n)=>pt(n,R*x/3).join(',')).join(' ')}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="2"/></svg><p class="meta">八种基本情绪（Plutchik），各0—3，教学编码。</p>`}
+ box.innerHTML=h}
+function leg(){if(!playing)return;const k=cur;if(k>=E.length-1){stop();return}const t0=performance.now(),dur=1200;
+ const f=now=>{if(!playing)return;const t=Math.min(1,(now-t0)/dur),s=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;drawState(k,s);
+  if(t<1)anim=requestAnimationFrame(f);else{anim=null;go(k+1);timer=setTimeout(leg,1400)}};anim=requestAnimationFrame(f)}
+function stop(){playing=false;clearTimeout(timer);timer=null;if(anim)cancelAnimationFrame(anim);anim=null;document.getElementById('play').textContent='▶ 播放'}
+document.getElementById('curve').addEventListener('click',ev=>{const c=ev.target.closest('circle[data-i]');if(c){stop();go(+c.dataset.i)}});
+document.getElementById('prev').onclick=()=>{stop();go(cur-1)};document.getElementById('next').onclick=()=>{stop();go(cur+1)};
+rng.oninput=()=>{stop();go(+rng.value)};
+document.getElementById('play').onclick=function(){if(playing){stop();go(cur);return}if(cur>=E.length-1)go(0);playing=true;this.textContent='❚❚ 暂停';leg()};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
+new ResizeObserver(()=>drawCurve()).observe(document.getElementById('curve'));go(0);
 }
 </script></body></html>
