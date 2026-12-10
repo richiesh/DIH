@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIH 助教｜数智人文方法与实践</title>
+<style>
+  :root { --ink:#1f2a37; --muted:#6b7280; --line:#e5e7eb; --accent:#8b1e2d; --bg:#faf8f5; --card:#fff; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); background:var(--card); display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  header h1 { font-size:18px; margin:0; color:var(--accent); }
+  header .sub { color:var(--muted); font-size:13px; }
+  .modes { margin-left:auto; display:flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .modes button { border:0; background:none; padding:6px 12px; cursor:pointer; font-size:13px; }
+  .modes button.on { background:var(--accent); color:#fff; }
+  main { max-width:820px; margin:0 auto; padding:16px 16px 140px; }
+  .msg { margin:14px 0; display:flex; }
+  .msg.user { justify-content:flex-end; }
+  .bubble { max-width:85%; padding:10px 14px; border-radius:12px; line-height:1.7; white-space:pre-wrap; font-size:15px; }
+  .user .bubble { background:var(--accent); color:#fff; border-bottom-right-radius:3px; }
+  .bot .bubble { background:var(--card); border:1px solid var(--line); border-bottom-left-radius:3px; }
+  .cite { color:var(--accent); font-weight:600; }
+  details { margin-top:8px; font-size:13px; color:var(--muted); }
+  details div { border-left:3px solid var(--line); padding:4px 8px; margin:6px 0; white-space:pre-wrap; }
+  .rate { margin-top:6px; font-size:13px; color:var(--muted); }
+  .rate button { border:1px solid var(--line); background:none; border-radius:6px; cursor:pointer; padding:1px 8px; margin-left:4px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0; }
+  .chips button { border:1px solid var(--line); background:var(--card); border-radius:16px; padding:6px 12px; cursor:pointer; font-size:13px; }
+  form { position:fixed; bottom:0; left:0; right:0; background:var(--bg); border-top:1px solid var(--line); padding:12px; }
+  .row { max-width:820px; margin:0 auto; display:flex; gap:8px; }
+  textarea { flex:1; resize:none; height:56px; padding:10px; border:1px solid var(--line); border-radius:10px; font:inherit; }
+  form button { background:var(--accent); color:#fff; border:0; border-radius:10px; padding:0 20px; font-size:15px; cursor:pointer; }
+  .note { max-width:820px; margin:6px auto 0; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>DIH 助教</h1>
+  <span class="sub">《数智人文方法与实践》教材答疑 · <span id="info">加载中…</span></span>
+  <div class="modes">
+    <button data-mode="answer" class="on" title="直接解答概念与操作问题">答疑模式</button>
+    <button data-mode="tutor" title="做练习时，给提示而不是直接给答案">引导模式</button>
+  </div>
+</header>
+<main id="chat">
+  <div class="msg bot"><div class="bubble">你好！我是 DIH 助教，可以回答《数智人文方法与实践》教材里的问题（目前收录第14章「GIS与空间叙事」），也能查询配套数据集。回答会注明出处小节，方便你回到教材核对。
+做“思考与练习”时，可以切换到右上角的<b>引导模式</b>。</div></div>
+  <div class="chips" id="chips">
+    <button>为什么高德地图拾取的坐标放到 OpenStreetMap 上会偏移？</button>
+    <button>StoryMap 设计有哪六条原则？</button>
+    <button>“实证、示意、待考”有什么区别？</button>
+    <button>徐霞客游天台时，哪些地点的情感是负面的？</button>
+    <button>How do I build the canal story map in StoryMapJS?</button>
+  </div>
+</main>
+<form id="f">
+  <div class="row">
+    <textarea id="q" placeholder="输入你的问题，Enter 发送，Shift+Enter 换行"></textarea>
+    <button type="submit">发送</button>
+  </div>
+  <div class="note">AI 回答可能出错，请以教材原文为准，并按教材要求记录人智协同日志。请勿输入姓名、学号等个人信息。</div>
+</form>
+<script>
+const chat = document.getElementById('chat'), q = document.getElementById('q');
+let mode = 'answer', history = [];
+fetch('api/info').then(r => r.json()).then(d => {
+  document.getElementById('info').textContent = (d.model ? '模型：' + d.model : '离线检索模式') + ' · 知识块 ' + d.chunks;
+});
+document.querySelectorAll('.modes button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.modes button').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); mode = b.dataset.mode;
+});
+document.querySelectorAll('#chips button').forEach(b => b.onclick = () => ask(b.textContent));
+function esc(s) { return s.replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c])); }
+function add(role, html) {
+  const m = document.createElement('div'); m.className = 'msg ' + role;
+  m.innerHTML = '<div class="bubble">' + html + '</div>'; chat.appendChild(m);
+  window.scrollTo(0, document.body.scrollHeight); return m.firstChild;
+}
+async function ask(text) {
+  text = text.trim(); if (!text) return;
+  document.getElementById('chips')?.remove();
+  add('user', esc(text)); q.value = '';
+  const b = add('bot', '正在检索教材…');
+  try {
+    const r = await fetch('api/chat', { method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ question: text, mode, history }) });
+    const d = await r.json();
+    if (!r.ok) throw new Error(d.error);
+    b.innerHTML = esc(d.answer).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/【([^】]{1,40})】/g, '<span class="cite">【$1】</span>');
+    if (d.sources.length) {
+      b.innerHTML += '<details><summary>查看检索到的教材原文（' + d.sources.length + '）</summary>' +
+        d.sources.map(s => '<div><b>' + esc(s.section || '') + '</b>\n' + esc(s.text) + '</div>').join('') + '</details>';
+    }
+    b.innerHTML += '<div class="rate">这个回答有帮助吗？<button data-r="1">👍</button><button data-r="-1">👎</button></div>';
+    b.querySelectorAll('.rate button').forEach(x => x.onclick = () => {
+      fetch('api/rate', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({ log_id: d.log_id, rating: +x.dataset.r }) });
+      x.parentNode.textContent = '谢谢反馈！';
+    });
+    history.push({ role: 'user', content: text }, { role: 'assistant', content: d.answer });
+  } catch (e) { b.textContent = '出错了：' + e.message; }
+}
+document.getElementById('f').onsubmit = e => { e.preventDefault(); ask(q.value); };
+q.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(q.value); } });
+</script>
+</body>
+</html>
