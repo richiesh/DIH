@@ -5,12 +5,14 @@
      换成自己的项目：只需替换下方 <script id="data" type="text/csv"> 中的 CSV。
      必需列：order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type
      可选列：valence（+1/0/-1，有此列时曲线画“正负×强度”）、sentiment（-3～+3）、joy,trust,fear,surprise,sadness,disgust,anger,anticipation（Plutchik八种基本情绪，各0—3，有这些列时显示雷达图）、media_url
+     双语：可选列 date_en,place_en,title_en,text_en,emotion_en,source_en。有这些列时右上角出现“EN／中”一键切换；网址加 ?lang=en 可直接打开英文版。
      坐标系：WGS 84（EPSG:4326）。不要直接粘贴高德/百度坐标（GCJ-02/BD-09），否则点位会偏移数百米。 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
 :root{--deep:#163f49;--teal:#176870;--cu:#b5733a;--line:#d4e4e5}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 "PingFang SC","Microsoft YaHei",sans-serif;color:#1d2a2e;background:#fff}
-header{background:var(--deep);color:#fff;padding:10px 16px}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;color:#cfe6e8}
+header{background:var(--deep);color:#fff;padding:10px 16px;position:relative;padding-right:120px}
+#lang{position:absolute;right:14px;top:12px;min-height:34px;background:#fff;color:var(--deep);border-color:#fff;font-weight:700}#lang span{opacity:.45;font-weight:400}header h1{margin:0;font-size:20px}header p{margin:2px 0 0;font-size:13px;color:#cfe6e8}
 .main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);height:calc(100vh - 230px);min-height:380px}
 #map{height:100%}
 aside{padding:14px 16px;overflow:auto;border-left:1px solid var(--line);background:#f6faf9}
@@ -19,33 +21,36 @@ aside h2{font-size:19px;margin:4px 0}.meta{font-size:13px;color:#53646b}
 .bar{display:flex;align-items:center;gap:10px;padding:8px 16px;border-top:1px solid var(--line)}
 .bar input{flex:1;accent-color:var(--cu)}button{font:inherit;min-height:38px;padding:4px 14px;border:1px solid var(--cu);background:#fff;color:var(--cu);border-radius:6px;cursor:pointer}
 #curve{width:100%;height:120px;display:block}
-.legend{background:#fff;padding:6px 8px;border-radius:6px;font-size:12px;line-height:1.7;box-shadow:0 1px 4px rgba(0,0,0,.2)}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.legend{background:rgba(255,255,255,.92);padding:3px 8px;border-radius:6px;font-size:11px;line-height:1.5;box-shadow:0 1px 3px rgba(0,0,0,.2);max-width:260px}
+.legend summary{cursor:pointer;list-style:none;font-weight:700;color:#163f49;white-space:nowrap}.legend summary::-webkit-details-marker{display:none}
+.legend summary b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-left:3px}
+.legend .g{display:grid;grid-template-columns:auto auto;column-gap:8px;margin-top:2px}.legend .n{color:#53646b;margin-top:2px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px}
 @media(max-width:760px){.main{grid-template-columns:1fr;height:auto}#map{height:55vh}aside{border-left:0}}
 </style></head><body>
-<header><h1 id="ttl">跟着徐霞客游天台：《游天台山日记》动态情感地图（1613年5月19日—27日）</h1><p>点“▶ 播放”，行迹逐段画出，情感曲线与八情绪雷达同步变化。坐标为今地参考点的教学近似值（WGS 84），需核验；连线为示意；情感为对原文语气的教学编码。</p></header>
+<header><h1 id="ttl" data-zh="跟着徐霞客游天台：《游天台山日记》动态情感地图（1613年5月19日—27日）" data-en="Following Xu Xiake through Mount Tiantai: a dynamic emotion map of his 1613 travel diary (19–27 May 1613)">跟着徐霞客游天台：《游天台山日记》动态情感地图（1613年5月19日—27日）</h1><p id="sub" data-zh="点“▶ 播放”，行迹逐段画出，情感曲线与八情绪雷达同步变化。坐标为今地参考点的教学近似值（WGS 84），需核验；连线为示意；情感为对原文语气的教学编码。" data-en="Press ▶ Play: the route is drawn leg by leg while the emotion curve and the eight-emotion radar change in step. Coordinates are approximate modern reference points for teaching (WGS 84) and need checking; lines are schematic; emotions are teaching codes of the diary’s tone.">点“▶ 播放”，行迹逐段画出，情感曲线与八情绪雷达同步变化。坐标为今地参考点的教学近似值（WGS 84），需核验；连线为示意；情感为对原文语气的教学编码。</p><button id="lang" hidden aria-label="切换语言 / Switch language">EN <span>中</span></button></header>
 <div class="main"><div id="map"></div><aside id="card"></aside></div>
-<div class="bar"><button id="prev">‹ 上一个</button><button id="play">▶ 播放</button><input type="range" id="rng" min="0" value="0"><button id="next">下一个 ›</button></div>
+<div class="bar"><button id="prev">‹ 上一个</button><button id="play">▶ 播放</button><input type="range" id="rng" min="0" value="0"><button id="next">下一个 ›</button><button id="music" aria-pressed="false" title="原创五声音阶古琴风格配乐（代码合成，CC0）">♪ 配乐</button></div>
 <svg id="curve" aria-label="情感强度曲线"></svg>
 <script id="data" type="text/csv">
-order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type,valence,quote,sentiment,joy,trust,fear,surprise,sadness,disgust,anger,anticipation
-1,三月晦（1613-05-19）,宁海西门,29.29,121.43,宁海西门·喜悦,雲散日朗，人意山光，俱有喜態。今地：宁波市宁海县城（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,已核,示意,1,雲散日朗，人意山光，俱有喜態,3,3,1,0,0,0,0,0,2
-2,三月晦（1613-05-19）,梁隍山,29.25,121.3,梁隍山·惊惧,聞此於菟夾道，月傷數十人。今地：宁海县西部梁皇山一带（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,待考,示意,-1,聞此於菟夾道，月傷數十人,-2,0,0,2,0,0,0,0,0
-3,四月初一（1613-05-20）,松門嶺,29.23,121.22,松門嶺·赞叹,翠叢中山鵑映發，令人攀歷忘苦。今地：宁海—天台交界山岭（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,2,候选,示意,1,翠叢中山鵑映發，令人攀歷忘苦,2,2,0,0,1,0,0,0,1
-4,四月初一（1613-05-20）,筋竹庵,29.23,121.14,筋竹庵·平静,又十五里，飯於筋竹庵。今地：天台县石梁镇筋竹一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,1,候选,示意,0,又十五里，飯於筋竹庵,0,0,1,0,0,0,0,0,0
-5,四月初一（1613-05-20）,彌陀庵,29.25,121.1,彌陀庵·艰辛,深山荒寂，泉轟風動，路絕旅人。今地：天台山北麓山坳（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,艰辛,2,待考,示意,-1,深山荒寂，泉轟風動，路絕旅人,-2,0,0,1,0,1,0,0,0
-6,四月初二（1613-05-21）,天封寺,29.25,121.09,天封寺·喜悦,聞明星滿天，喜不成寐。今地：天台县华顶山下（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,候选,示意,1,聞明星滿天，喜不成寐,3,3,0,0,0,0,0,0,3
-7,四月初三（1613-05-22）,華頂,29.25,121.11,華頂·赞叹,四山回映，琪花玉樹，玲瓏彌望。今地：天台山主峰华顶（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,四山回映，琪花玉樹，玲瓏彌望,3,2,0,0,3,0,0,0,0
-8,四月初三（1613-05-22）,石樑（上、下方廣）,29.26,121.06,石樑（上、下方廣）·赞叹,仰視石樑飛瀑，忽在天際。今地：石梁飞瀑（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,仰視石樑飛瀑，忽在天際,3,2,0,0,3,0,0,0,0
-9,四月初三（1613-05-22）,斷橋、珠簾水,29.27,121.07,斷橋、珠簾水·喜悦,余赤足跳草莽中，揉木緣崖。今地：石梁附近溪谷瀑布群（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,待考,示意,1,余赤足跳草莽中，揉木緣崖,2,2,0,0,1,0,0,0,2
-10,四月初四（1613-05-23）,石樑（過梁）,29.26,121.06,石樑（過梁）·惊惧,下瞰深潭，毛骨俱悚。今地：石梁飞瀑·石梁（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,候选,示意,-1,下瞰深潭，毛骨俱悚,-2,0,0,3,2,0,0,0,0
-11,四月初四（1613-05-23）,萬年寺,29.22,121.01,萬年寺·平静,鶴巢於上，傳聲嘹嚦。今地：天台县万年寺（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,2,候选,示意,1,鶴巢於上，傳聲嘹嚦,2,1,1,0,0,0,0,0,0
-12,四月初四（1613-05-23）,國清寺,29.17,121.04,國清寺·喜悦,與雲峰相見，如遇故知。今地：天台县国清寺（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,已核,示意,1,與雲峰相見，如遇故知,2,2,3,0,0,0,0,0,1
-13,四月初五（1613-05-24）,明岩,29.08,120.83,明岩·赞叹,青松紫蕊……可稱奇絕。今地：天台县街头镇寒明岩一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,青松紫蕊……可稱奇絕,3,2,0,0,3,0,0,0,0
-14,四月初六（1613-05-25）,寒岩,29.07,120.82,寒岩·惊惧,壁上鑿孔以行……神魄為動。今地：天台县街头镇寒岩（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,3,候选,示意,-1,壁上鑿孔以行……神魄為動,-3,0,0,3,1,0,0,0,0
-15,四月初六（1613-05-25）,桃源、坪頭潭,29.12,120.95,桃源、坪頭潭·失望,信桃源誤人也。今地：天台县桃源一带（具体待考）（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,2,待考,示意,-1,信桃源誤人也,-2,0,0,0,0,1,0,2,0
-16,四月初七（1613-05-26）,瓊台、雙闕,29.19,121.01,瓊台、雙闕·赞叹,勝已一日盡矣。今地：天台县琼台仙谷（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,勝已一日盡矣,3,3,0,0,2,0,0,0,0
-17,四月初八（1613-05-27）,赤城,29.16,121.05,赤城·失望,所謂玉京洞、金錢池、洗腸井，俱無甚奇。今地：天台县赤城山（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,1,已核,示意,-1,所謂玉京洞、金錢池、洗腸井，俱無甚奇,-1,0,0,0,0,1,2,0,0
+order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type,valence,quote,sentiment,joy,trust,fear,surprise,sadness,disgust,anger,anticipation,date_en,place_en,title_en,text_en,emotion_en,quote_en,tour_en,source_en
+1,三月晦（1613-05-19）,宁海西门,29.29,121.43,宁海西门·喜悦,雲散日朗，人意山光，俱有喜態。今地：宁波市宁海县城（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,已核,示意,1,雲散日朗，人意山光，俱有喜態,3,3,1,0,0,0,0,0,2,"1613-05-19 (last day, 3rd lunar month)",West Gate of Ninghai,West Gate of Ninghai · Joy,"“Clouds part, the sun shines; people and mountains alike look joyful.” Today: Ninghai county town, Ningbo (verified).",Joy,"Clouds part, the sun shines; people and mountains alike look joyful.",China Tourism Day (19 May) takes its date from this entry,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+2,三月晦（1613-05-19）,梁隍山,29.25,121.3,梁隍山·惊惧,聞此於菟夾道，月傷數十人。今地：宁海县西部梁皇山一带（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,待考,示意,-1,聞此於菟夾道，月傷數十人,-2,0,0,2,0,0,0,0,0,"1613-05-19 (last day, 3rd lunar month)",Lianghuang Mountain,Lianghuang Mountain · Fear/Awe,"“Tigers are said to line the road, injuring dozens each month.” Today: Lianghuangshan area, western Ninghai (uncertain).",Fear/Awe,"Tigers are said to line the road, injuring dozens each month.",Xu Xiake Ancient Trail (Ninghai section),"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+3,四月初一（1613-05-20）,松門嶺,29.23,121.22,松門嶺·赞叹,翠叢中山鵑映發，令人攀歷忘苦。今地：宁海—天台交界山岭（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,2,候选,示意,1,翠叢中山鵑映發，令人攀歷忘苦,2,2,0,0,1,0,0,0,1,"1613-05-20 (1st day, 4th lunar month)",Songmen Ridge,Songmen Ridge · Admiration,“Azaleas glow among the green; one forgets the toil of climbing.” Today: Ridge on the Ninghai–Tiantai border (candidate).,Admiration,Azaleas glow among the green; one forgets the toil of climbing.,Trail hiking in azalea season,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+4,四月初一（1613-05-20）,筋竹庵,29.23,121.14,筋竹庵·平静,又十五里，飯於筋竹庵。今地：天台县石梁镇筋竹一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,1,候选,示意,0,又十五里，飯於筋竹庵,0,0,1,0,0,0,0,0,0,"1613-05-20 (1st day, 4th lunar month)",Jinzhu Hermitage,Jinzhu Hermitage · Calm,"“Fifteen li further, we ate at Jinzhu Hermitage.” Today: Jinzhu area, Shiliang town, Tiantai (candidate).",Calm,"Fifteen li further, we ate at Jinzhu Hermitage.",,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+5,四月初一（1613-05-20）,彌陀庵,29.25,121.1,彌陀庵·艰辛,深山荒寂，泉轟風動，路絕旅人。今地：天台山北麓山坳（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,艰辛,2,待考,示意,-1,深山荒寂，泉轟風動，路絕旅人,-2,0,0,1,0,1,0,0,0,"1613-05-20 (1st day, 4th lunar month)",Mituo Hermitage,Mituo Hermitage · Hardship,"“Deep, desolate mountains; springs roar, wind stirs, no travellers on the road.” Today: Hollow on the north slope of Mt Tiantai (uncertain).",Hardship,"Deep, desolate mountains; springs roar, wind stirs, no travellers on the road.",,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+6,四月初二（1613-05-21）,天封寺,29.25,121.09,天封寺·喜悦,聞明星滿天，喜不成寐。今地：天台县华顶山下（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,候选,示意,1,聞明星滿天，喜不成寐,3,3,0,0,0,0,0,0,3,"1613-05-21 (2nd day, 4th lunar month)",Tianfeng Temple,Tianfeng Temple · Joy,"“Hearing the sky was full of stars, I was too happy to sleep.” Today: Below Huading Peak, Tiantai (candidate).",Joy,"Hearing the sky was full of stars, I was too happy to sleep.",Sunrise and stargazing at Huading,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+7,四月初三（1613-05-22）,華頂,29.25,121.11,華頂·赞叹,四山回映，琪花玉樹，玲瓏彌望。今地：天台山主峰华顶（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,四山回映，琪花玉樹，玲瓏彌望,3,2,0,0,3,0,0,0,0,"1613-05-22 (3rd day, 4th lunar month)",Huading Peak,Huading Peak · Admiration,"“Mountains all around reflect each other; jade-like flowers and trees as far as the eye can see.” Today: Huading, main peak of Mt Tiantai (candidate).",Admiration,Mountains all around reflect each other; jade-like flowers and trees as far as the eye can see.,Huading National Forest Park; cloud azaleas,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+8,四月初三（1613-05-22）,石樑（上、下方廣）,29.26,121.06,石樑（上、下方廣）·赞叹,仰視石樑飛瀑，忽在天際。今地：石梁飞瀑（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,仰視石樑飛瀑，忽在天際,3,2,0,0,3,0,0,0,0,"1613-05-22 (3rd day, 4th lunar month)",Shiliang (Upper & Lower Fangguang),Shiliang (Upper & Lower Fangguang) · Admiration,"“Looking up, the stone bridge and waterfall seem suddenly in the sky.” Today: Shiliang Waterfall (candidate).",Admiration,"Looking up, the stone bridge and waterfall seem suddenly in the sky.",Shiliang Waterfall scenic area,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+9,四月初三（1613-05-22）,斷橋、珠簾水,29.27,121.07,斷橋、珠簾水·喜悦,余赤足跳草莽中，揉木緣崖。今地：石梁附近溪谷瀑布群（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,待考,示意,1,余赤足跳草莽中，揉木緣崖,2,2,0,0,1,0,0,0,2,"1613-05-22 (3rd day, 4th lunar month)",Broken Bridge & Pearl Curtain Falls,Broken Bridge & Pearl Curtain Falls · Joy,"“Barefoot I leapt through the grass, clutching trees along the cliff.” Today: Waterfall group near Shiliang (uncertain).",Joy,"Barefoot I leapt through the grass, clutching trees along the cliff.",Gorge hiking (mind safety),"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+10,四月初四（1613-05-23）,石樑（過梁）,29.26,121.06,石樑（過梁）·惊惧,下瞰深潭，毛骨俱悚。今地：石梁飞瀑·石梁（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,候选,示意,-1,下瞰深潭，毛骨俱悚,-2,0,0,3,2,0,0,0,0,"1613-05-23 (4th day, 4th lunar month)",Shiliang (crossing the bridge),Shiliang (crossing the bridge) · Fear/Awe,"“Looking down into the deep pool, my hair stood on end.” Today: Shiliang stone bridge (candidate).",Fear/Awe,"Looking down into the deep pool, my hair stood on end.",Safety notice: do not climb across,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+11,四月初四（1613-05-23）,萬年寺,29.22,121.01,萬年寺·平静,鶴巢於上，傳聲嘹嚦。今地：天台县万年寺（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,2,候选,示意,1,鶴巢於上，傳聲嘹嚦,2,1,1,0,0,0,0,0,0,"1613-05-23 (4th day, 4th lunar month)",Wannian Temple,Wannian Temple · Calm,"“Cranes nest above; their calls ring out clear.” Today: Wannian Temple, Tiantai (candidate).",Calm,Cranes nest above; their calls ring out clear.,Ancient temple and old cedars,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+12,四月初四（1613-05-23）,國清寺,29.17,121.04,國清寺·喜悦,與雲峰相見，如遇故知。今地：天台县国清寺（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,已核,示意,1,與雲峰相見，如遇故知,2,2,3,0,0,0,0,0,1,"1613-05-23 (4th day, 4th lunar month)",Guoqing Temple,Guoqing Temple · Joy,"“Meeting Yunfeng again was like meeting an old friend.” Today: Guoqing Temple, Tiantai (verified).",Joy,Meeting Yunfeng again was like meeting an old friend.,"Guoqing Temple, cradle of Tiantai Buddhism","Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+13,四月初五（1613-05-24）,明岩,29.08,120.83,明岩·赞叹,青松紫蕊……可稱奇絕。今地：天台县街头镇寒明岩一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,青松紫蕊……可稱奇絕,3,2,0,0,3,0,0,0,0,"1613-05-24 (5th day, 4th lunar month)",Mingyan Cliff,Mingyan Cliff · Admiration,"“Green pines and purple blossoms … truly a marvel.” Today: Hanmingyan area, Jietou town, Tiantai (candidate).",Admiration,Green pines and purple blossoms … truly a marvel.,Hanshan culture (harmony culture),"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+14,四月初六（1613-05-25）,寒岩,29.07,120.82,寒岩·惊惧,壁上鑿孔以行……神魄為動。今地：天台县街头镇寒岩（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,3,候选,示意,-1,壁上鑿孔以行……神魄為動,-3,0,0,3,1,0,0,0,0,"1613-05-25 (6th day, 4th lunar month)",Hanyan Cliff,Hanyan Cliff · Fear/Awe,"“Holes cut in the rock wall to walk on … my spirit trembled.” Today: Hanyan Cave, Jietou town, Tiantai (candidate).",Fear/Awe,Holes cut in the rock wall to walk on … my spirit trembled.,Hanyan Cave,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+15,四月初六（1613-05-25）,桃源、坪頭潭,29.12,120.95,桃源、坪頭潭·失望,信桃源誤人也。今地：天台县桃源一带（具体待考）（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,2,待考,示意,-1,信桃源誤人也,-2,0,0,0,0,1,0,2,0,"1613-05-25 (6th day, 4th lunar month)",Taoyuan & Pingtou Pool,Taoyuan & Pingtou Pool · Disappointment,"“Truly, ""Peach Blossom Spring"" leads people astray.” Today: Taoyuan area, Tiantai (exact site uncertain) (uncertain).",Disappointment,"Truly, ""Peach Blossom Spring"" leads people astray.",Taoyuan scenic area (link to historic site uncertain),"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+16,四月初七（1613-05-26）,瓊台、雙闕,29.19,121.01,瓊台、雙闕·赞叹,勝已一日盡矣。今地：天台县琼台仙谷（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,勝已一日盡矣,3,3,0,0,2,0,0,0,0,"1613-05-26 (7th day, 4th lunar month)",Qiongtai & Twin Gates,Qiongtai & Twin Gates · Admiration,"“All the finest sights were seen in a single day.” Today: Qiongtai Fairy Valley, Tiantai (candidate).",Admiration,All the finest sights were seen in a single day.,Qiongtai Fairy Valley scenic area,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
+17,四月初八（1613-05-27）,赤城,29.16,121.05,赤城·失望,所謂玉京洞、金錢池、洗腸井，俱無甚奇。今地：天台县赤城山（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,1,已核,示意,-1,所謂玉京洞、金錢池、洗腸井，俱無甚奇,-1,0,0,0,0,1,2,0,0,"1613-05-27 (8th day, 4th lunar month)",Chicheng Mountain,Chicheng Mountain · Disappointment,"“The so-called Jade Capital Cave, Coin Pool and Gut-Washing Well were nothing special.” Today: Chicheng Mountain, Tiantai (verified).",Disappointment,"The so-called Jade Capital Cave, Coin Pool and Gut-Washing Well were nothing special.",Chicheng sunset glow,"Xu Hongzu, “Travel Diary of Mount Tiantai” (Xu Xiake’s Travels), public-domain text on Wikisource; check against a critical edition; English: teaching translation (draft)"
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -59,22 +64,61 @@ function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.lengt
 const E=parseCSV(document.getElementById('data').textContent.trim()).map(e=>({...e,lat:+e.lat,lng:+e.lng,intensity:+e.intensity||1,p8:['joy','trust','fear','surprise','sadness','disgust','anger','anticipation'].map(k=>+e[k]||0),valence:e.valence===undefined||e.valence===''?null:+e.valence}))
  .filter(e=>isFinite(e.lat)&&isFinite(e.lng)).sort((a,b)=>(+a.order||0)-(+b.order||0));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 原创背景音乐：五声音阶（D宫）古琴风格循环，Karplus-Strong 拨弦合成。代码生成，作者原创，CC0，可自由使用。 */
+function xiakeBGM(sr){
+ const beat=60/63,bar=beat*4,bars=16,len=Math.round(sr*bar*bars),out=new Float32Array(len);
+ let seed=20130519;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ const S=[0,2,4,7,9],f=(d,o)=>293.66*Math.pow(2,o+(S[((d%5)+5)%5]+12*Math.floor(d/5))/12);
+ const pluck=(t,fr,amp,dec,bright)=>{const N=Math.max(2,Math.round(sr/fr)),b=new Float32Array(N);let p=0;
+  for(let i=0;i<N;i++){p=p*(1-bright)+(rnd()*2-1)*bright;b[i]=p}
+  const st=Math.round(t*sr),du=Math.round(dec*sr);
+  for(let n=0;n<du;n++){const i=n%N,v=b[i];b[i]=0.4995*(v+b[(i+1)%N]);out[(st+n)%len]+=amp*v*(n<60?n/60:1)*Math.pow(0.001,n/du)}};
+ const harm=(t,fr,amp,dec)=>{const st=Math.round(t*sr),du=Math.round(dec*sr);for(let n=0;n<du;n++){const e=Math.exp(-5*n/du)*(n<200?n/200:1);out[(st+n)%len]+=amp*e*Math.sin(2*Math.PI*fr*n/sr)}};
+ // 旋律：[小节(1起), 拍(1起), 音级, 时值(拍)]；音级 0=D4，负数为低音区
+ const M=[[1,1,3,2],[1,3,4,1],[1,4,5,1],[2,1,4,1.5],[2,2.5,3,.5],[2,3,2,2],[3,1,1,1],[3,2,2,1],[3,3,3,2],[4,1,0,4],
+  [5,1,2,.5],[5,1.5,3,.5],[5,2,4,1],[5,3,5,2],[6,1,6,2],[6,3,5,1],[6,4,4,1],[7,1,3,1],[7,2,4,.5],[7,2.5,3,.5],[7,3,2,2],[8,1,1,2],[8,3,2,1],[8,4,1,1],
+  [9,1,-2,1],[9,2,0,1],[9,3,1,1],[9,4,2,1],[10,1,3,3],[10,4,4,1],[11,1,5,1.5],[11,2.5,4,.5],[11,3,3,1],[11,4,2,1],[12,1,3,4],
+  [13,1,4,1],[13,2,3,.5],[13,2.5,2,.5],[13,3,1,2],[14,1,2,1],[14,2,1,1],[14,3,0,2],[15,1,1,1],[15,2,-2,1],[15,3,-1,1],[15,4,0,1],[16,1,0,4]];
+ for(const [b,bt,d,du] of M){const t=(b-1)*bar+(bt-1)*beat+(rnd()-.5)*0.03;pluck(t,f(d,0),.55,Math.max(1.6,du*beat*1.6),.55);
+  if(du>=4)harm(t+beat*1.5,f(d,2),.10,3.2)}
+ const BS=[0,0,-2,0,-1,-1,-2,-2,0,0,-1,-2,-1,0,-2,0];
+ BS.forEach((d,i)=>{pluck(i*bar,f(d,-1),.3,bar*1.3,.35);pluck(i*bar+beat*2,f(d+2,-1),.16,bar*.9,.3)});
+ // 简单混响：两路反馈延迟（循环拼接无缝）
+ for(const [dl,g] of [[.31,.32],[.47,.24]]){const D=Math.round(dl*sr);for(let r=0;r<2;r++)for(let n=0;n<len;n++)out[n]+=g*out[(n-D+len)%len]*(r?0.5:1)}
+ let m=0;for(let n=0;n<len;n++)m=Math.max(m,Math.abs(out[n]));for(let n=0;n<len;n++)out[n]*=0.8/m;return out}
+/* ---------- 配乐按钮：原创五声音阶古琴风格配乐（代码实时合成，无需音频文件，CC0） ---------- */
+const BGM={ctx:null,src:null,gain:null,on:false};
+function toggleMusic(btn,lbl){if(!BGM.ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return;BGM.ctx=new C();const sr=BGM.ctx.sampleRate>32000?32000:BGM.ctx.sampleRate;
+  const d=xiakeBGM(sr),b=BGM.ctx.createBuffer(1,d.length,sr);b.getChannelData(0).set(d);BGM.gain=BGM.ctx.createGain();BGM.gain.gain.value=0;BGM.gain.connect(BGM.ctx.destination);
+  BGM.src=BGM.ctx.createBufferSource();BGM.src.buffer=b;BGM.src.loop=true;BGM.src.connect(BGM.gain);BGM.src.start()}
+ BGM.on=!BGM.on;if(BGM.on)BGM.ctx.resume();const g=BGM.gain.gain,t=BGM.ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(BGM.on?.45:0,t+.8);
+ btn.setAttribute('aria-pressed',BGM.on);btn.textContent=lbl(BGM.on)}
+// ---------- 1b. 双语与本地化（i18n）：界面词表 + 数据中的 *_en 列 ----------
+const HASEN=E.some(e=>e.title_en);let LANG=(new URLSearchParams(location.search).get('lang')==='en'&&HASEN)?'en':'zh';
+const U={zh:{prev:'‹ 上一个',play:'▶ 播放',pause:'❚❚ 暂停',next:'下一个 ›',place:'地点',src:'依据',img:'查看配图（许可待核）',walked:'橙虚线＝已走（示意），灰线＝未到',legend:'图例',music:'♪ 配乐',musicOn:'♪ 配乐：开',musicT:'原创五声音阶古琴风格配乐（代码合成，CC0）',sent:'情感极性',p8note:'八种基本情绪（Plutchik），各0—3，教学编码。',curve:'情感强度曲线',radar:'八种基本情绪雷达图'},
+ en:{prev:'‹ Prev',play:'▶ Play',pause:'❚❚ Pause',next:'Next ›',place:'Place',src:'Source',img:'View image (licence to check)',walked:'Orange = travelled (schematic); grey = ahead',legend:'Legend',music:'♪ Music',musicOn:'♪ Music: on',musicT:'Original pentatonic guqin-style music (synthesized in code, CC0)',sent:'Sentiment',p8note:'Eight basic emotions (Plutchik), each 0–3; teaching codes.',curve:'Emotion curve',radar:'Eight-emotion radar'}};
+const u=k=>U[LANG][k];
+const TERM_EN={'已核':'verified','候选':'candidate','待考':'uncertain','实证':'attested','较可能':'probable','示意':'schematic','实线':'attested route'};
+const tr=(e,k)=>{if(LANG!=='en')return e[k];return e[k+'_en']||e[k.split('_')[0]+'_en']||TERM_EN[e[k]]||e[k]};
 // ---------- 2. 情感配色（可按自己的编码手册修改） ----------
 const COLORS={'喜悦':'#d08a2c','赞叹':'#176870','平静':'#6f9fa6','艰辛':'#8a6d5a','惊惧':'#c0392b','失望':'#7d6b91','文本':'#2c5d73','翻译':'#4f9aa3','研发':'#176870','取景':'#5f9a4f','发行':'#b5733a','奖项':'#c27a2c','评价':'#7d6b91','起源':'#5f9a4f','开凿':'#2c5d73','港口':'#176870','外销':'#b5733a','遗产':'#7d6b91','庄严/期待':'#176870','期待':'#4f9aa3','庄严':'#2c5d73','友好/交流':'#5f9a4f','紧张/冲突':'#c0392b','惊奇':'#c27a2c','哀思/告别':'#7d6b91'};
 const col=e=>COLORS[e.emotion]||'#888';
+const EMO_LABEL=Object.fromEntries(E.map(e=>[e.emotion,e]));
 // ---------- 3. 地图 ----------
 const map=L.map('map',{worldCopyJump:true});
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
-const markers=E.map((e,i)=>L.circleMarker([e.lat,e.lng],{radius:4+2*e.intensity,color:'#fff',weight:1.5,fillColor:col(e),fillOpacity:.9}).addTo(map).on('click',()=>{stop();go(i)}).bindTooltip(esc(e.title)));
+const markers=E.map((e,i)=>L.circleMarker([e.lat,e.lng],{radius:4+2*e.intensity,color:'#fff',weight:1.5,fillColor:col(e),fillOpacity:.9}).addTo(map).on('click',()=>{stop();go(i)}).bindTooltip(esc(tr(e,'title'))));
 const LL=E.map(e=>[e.lat,e.lng]);
 const fut=L.polyline(LL,{color:'#9aaeb2',weight:1.5,opacity:.6,dashArray:'4 6'}).addTo(map);
 const done=L.polyline([],{color:'#b5733a',weight:3.5,opacity:.95,dashArray:'8 5',lineCap:'round'}).addTo(map);
 const trav=L.circleMarker(LL[0],{radius:8,color:'#fff',weight:2.5,fillColor:'#b5733a',fillOpacity:1,opacity:0,interactive:false}).addTo(map);
 map.fitBounds(L.latLngBounds(LL).pad(0.1));
-const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COLORS).filter(([k])=>E.some(e=>e.emotion===k)).map(([k,v])=>`<div><i style="background:${v}"></i>${esc(k)}</div>`).join('')+'<div>橙色虚线＝已走过（示意）；灰线＝未到</div>';return d};lg.addTo(map);
+let lgDiv=null;const legendHTML=()=>{const L2=Object.entries(COLORS).filter(([k])=>EMO_LABEL[k]);const open=lgDiv&&lgDiv.querySelector('details')?.open;
+ return `<details${open?' open':''}><summary>${u('legend')} ${L2.map(([,v])=>`<b style="background:${v}"></b>`).join('')} ▸</summary><div class="g">`+L2.map(([k,v])=>`<div><i style="background:${v}"></i>${esc(tr(EMO_LABEL[k],'emotion'))}</div>`).join('')+`</div><div class="n">${u('walked')}</div></details>`};
+const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{lgDiv=L.DomUtil.create('div','legend');lgDiv.innerHTML=legendHTML();L.DomEvent.disableClickPropagation(lgDiv);return lgDiv};lg.addTo(map);
 // ---------- 4. 动态行迹：地图、卡片、情感曲线、八情绪雷达同步 ----------
 const HAS8=E.some(e=>e.p8.some(v=>v>0));
-const P8N=['喜悦','信任','恐惧','惊奇','悲伤','厌恶','愤怒','期待'],P8C=['#d08a2c','#5f9a4f','#2c6b4f','#2f8fb0','#3b5b9a','#7d5aa0','#c0392b','#e07b39'];
+const P8ZH=['喜悦','信任','恐惧','惊奇','悲伤','厌恶','愤怒','期待'],P8EN=['Joy','Trust','Fear','Surprise','Sadness','Disgust','Anger','Anticip.'],P8C=['#d08a2c','#5f9a4f','#2c6b4f','#2f8fb0','#3b5b9a','#7d5aa0','#c0392b','#e07b39'];
 const V=E.some(e=>e.valence!==null);const val=e=>e.sentiment!==undefined&&e.sentiment!==''?+e.sentiment:(V?(e.valence||0)*e.intensity:e.intensity);
 let cur=0,playing=false,timer=null,anim=null;const rng=document.getElementById('rng');rng.max=E.length-1;
 const lerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
@@ -84,10 +128,11 @@ function drawState(k,t){/* k：当前节点；t：前往下一节点的进度 0�
  markers.forEach((m,n)=>m.setStyle({fillOpacity:n<=k?.95:.25,opacity:n<=k?1:.4,weight:n===k&&t===0?4:1.5,color:n===k&&t===0?'#b5733a':'#fff'}));
  drawCurve(k,t);drawRadar(k,t)}
 function go(i){cur=Math.max(0,Math.min(E.length-1,i));const e=E[cur];rng.value=cur;drawState(cur,0);
- map.flyTo([e.lat,e.lng],Math.max(map.getZoom(),4),{duration:.8});
- document.getElementById('card').innerHTML=`<p class="meta">${cur+1}/${E.length} · ${esc(e.date_text)}</p><h2>${esc(e.title)}</h2>
- <p><span class="chip" style="background:${col(e)}">${esc(e.emotion)} · ${e.intensity}</span><span class="chip" style="background:#53646b">${esc(e.certainty)}</span><span class="chip" style="background:#53646b">${esc(e.route_type)}</span></p>
- <p>${esc(e.text)}</p><p class="meta">地点：${esc(e.place)}（${e.lat}, ${e.lng}）<br>依据：${esc(e.source)}</p>${e.media_url?`<p class="meta"><a href="${esc(e.media_url)}" target="_blank" rel="noopener">查看配图（许可待核）</a></p>`:''}<div id="radar"></div>`;drawRadar(cur,0)}
+ map.flyTo([e.lat,e.lng],Math.max(map.getZoom(),4),{duration:.8});renderCard()}
+function renderCard(){const e=E[cur];
+ document.getElementById('card').innerHTML=`<p class="meta">${cur+1}/${E.length} · ${esc(tr(e,'date_text'))}</p><h2>${esc(tr(e,'title'))}</h2>
+ <p><span class="chip" style="background:${col(e)}">${esc(tr(e,'emotion'))} · ${e.intensity}</span><span class="chip" style="background:#53646b">${esc(tr(e,'certainty'))}</span><span class="chip" style="background:#53646b">${esc(tr(e,'route_type'))}</span></p>
+ <p>${esc(tr(e,'text'))}</p>${LANG==='en'&&e.text_en?`<p class="meta" lang="zh">Original 原文：${esc(e.quote||e.text)}</p>`:''}<p class="meta">${u('place')}: ${esc(tr(e,'place'))}${LANG==='en'&&e.place_en?' / '+esc(e.place):''} (${e.lat}, ${e.lng})<br>${u('src')}: ${esc(tr(e,'source'))}</p>${e.media_url?`<p class="meta"><a href="${esc(e.media_url)}" target="_blank" rel="noopener">${u('img')}</a></p>`:''}<div id="radar"></div>`;drawRadar(cur,0)}
 function drawCurve(k=cur,t=0){const s=document.getElementById('curve'),W=s.clientWidth,H=s.clientHeight,L0=30,R=12,T=12,B=18;
  const ticks=(V||E.some(e=>e.sentiment))?[-3,0,3]:[1,2,3],lo=ticks[0],hi=ticks[2];
  const x=i=>L0+(W-L0-R)*(E.length>1?i/(E.length-1):.5),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
@@ -102,21 +147,30 @@ function drawCurve(k=cur,t=0){const s=document.getElementById('curve'),W=s.clien
  E.map((e,i)=>`<circle data-i="${i}" cx="${x(i)}" cy="${y(val(e))}" r="${i===k&&t===0?7:4}" fill="${col(e)}" opacity="${i<=k?1:.3}" stroke="${i===k&&t===0?'#b5733a':'#fff'}" stroke-width="${i===k&&t===0?3:1}" style="cursor:pointer"/>`).join('')+
  (t>0?`<circle cx="${tip[0]}" cy="${tip[1]}" r="6" fill="#b5733a" stroke="#fff" stroke-width="2"/>`:'')}
 function drawRadar(k,t){const box=document.getElementById('radar');if(!box)return;const a=E[k],b=(t>0&&k+1<E.length)?E[k+1]:a;const sv=val(a)+(val(b)-val(a))*t,r=Math.round(sv*10)/10;
- let h=`<p class="meta" style="margin-top:12px"><b>情感极性</b> <b style="color:${r>0?'#176870':r<0?'#c0392b':'#53646b'}">${r>0?'+':''}${r}</b>（−3～+3）</p>`;
+ let h=`<p class="meta" style="margin-top:12px"><b>${u('sent')}</b> <b style="color:${r>0?'#176870':r<0?'#c0392b':'#53646b'}">${r>0?'+':''}${r}</b>${LANG==='en'?' (−3 to +3)':'（−3～+3）'}</p>`;
  if(HAS8){const v=a.p8.map((x,n)=>x+(b.p8[n]-x)*t);const cx=130,cy=108,R=74,ang=n=>-Math.PI/2+n*Math.PI/4,pt=(n,q)=>[cx+q*Math.cos(ang(n)),cy+q*Math.sin(ang(n))];const c=col(t>.5?b:a);
-  h+=`<svg viewBox="0 0 260 220" style="width:100%;max-width:280px;display:block;margin:auto" role="img" aria-label="八种基本情绪雷达图">`+[1,2,3].map(l=>`<polygon points="${P8N.map((_,n)=>pt(n,R*l/3).join(',')).join(' ')}" fill="none" stroke="#dfe9ea"/>`).join('')+
-  P8N.map((nm,n)=>{const [x,y]=pt(n,R),[lx,ly]=pt(n,R+16);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dfe9ea"/><text x="${lx}" y="${ly+4}" font-size="12" text-anchor="middle" fill="${P8C[n]}" font-weight="${v[n]>.5?700:400}">${nm}</text>`}).join('')+
-  `<polygon points="${v.map((x,n)=>pt(n,R*x/3).join(',')).join(' ')}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="2"/></svg><p class="meta">八种基本情绪（Plutchik），各0—3，教学编码。</p>`}
+  h+=`<svg viewBox="0 0 260 220" style="width:100%;max-width:280px;display:block;margin:auto" role="img" aria-label="${u('radar')}">`+[1,2,3].map(l=>`<polygon points="${P8ZH.map((_,n)=>pt(n,R*l/3).join(',')).join(' ')}" fill="none" stroke="#dfe9ea"/>`).join('')+
+  (LANG==='en'?P8EN:P8ZH).map((nm,n)=>{const [x,y]=pt(n,R),[lx,ly]=pt(n,R+16);return `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#dfe9ea"/><text x="${lx}" y="${ly+4}" font-size="12" text-anchor="middle" fill="${P8C[n]}" font-weight="${v[n]>.5?700:400}">${nm}</text>`}).join('')+
+  `<polygon points="${v.map((x,n)=>pt(n,R*x/3).join(',')).join(' ')}" fill="${c}" fill-opacity=".28" stroke="${c}" stroke-width="2"/></svg><p class="meta">${u('p8note')}</p>`}
  box.innerHTML=h}
 function leg(){if(!playing)return;const k=cur;if(k>=E.length-1){stop();return}const t0=performance.now(),dur=1200;
  const f=now=>{if(!playing)return;const t=Math.min(1,(now-t0)/dur),s=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;drawState(k,s);
   if(t<1)anim=requestAnimationFrame(f);else{anim=null;go(k+1);timer=setTimeout(leg,1400)}};anim=requestAnimationFrame(f)}
-function stop(){playing=false;clearTimeout(timer);timer=null;if(anim)cancelAnimationFrame(anim);anim=null;document.getElementById('play').textContent='▶ 播放'}
+function stop(){playing=false;clearTimeout(timer);timer=null;if(anim)cancelAnimationFrame(anim);anim=null;document.getElementById('play').textContent=u('play')}
 document.getElementById('curve').addEventListener('click',ev=>{const c=ev.target.closest('circle[data-i]');if(c){stop();go(+c.dataset.i)}});
 document.getElementById('prev').onclick=()=>{stop();go(cur-1)};document.getElementById('next').onclick=()=>{stop();go(cur+1)};
 rng.oninput=()=>{stop();go(+rng.value)};
-document.getElementById('play').onclick=function(){if(playing){stop();go(cur);return}if(cur>=E.length-1)go(0);playing=true;this.textContent='❚❚ 暂停';leg()};
+document.getElementById('play').onclick=function(){if(playing){stop();go(cur);return}if(cur>=E.length-1)go(0);playing=true;this.textContent=u('pause');leg()};
 document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){stop();go(cur+1)}if(e.key==='ArrowLeft'){stop();go(cur-1)}});
-new ResizeObserver(()=>drawCurve()).observe(document.getElementById('curve'));go(0);
+function setLang(l){LANG=l;document.documentElement.lang=l==='en'?'en':'zh-CN';
+ document.querySelectorAll('[data-zh]').forEach(n=>n.textContent=n.dataset[l]);document.title=document.getElementById('ttl').textContent;
+ document.getElementById('lang').innerHTML=l==='en'?'中 <span>EN</span>':'EN <span>中</span>';
+ document.getElementById('prev').textContent=u('prev');document.getElementById('next').textContent=u('next');document.getElementById('play').textContent=playing?u('pause'):u('play');
+ document.getElementById('curve').setAttribute('aria-label',u('curve'));const mb=document.getElementById('music');mb.textContent=BGM.on?u('musicOn'):u('music');mb.title=u('musicT');if(lgDiv)lgDiv.innerHTML=legendHTML();
+ markers.forEach((m,i)=>m.setTooltipContent(esc(tr(E[i],'title'))));renderCard();
+ const q=new URLSearchParams(location.search);if(l==='en')q.set('lang','en');else q.delete('lang');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+document.getElementById('music').onclick=function(){toggleMusic(this,on=>on?u('musicOn'):u('music'))};
+if(HASEN){const b=document.getElementById('lang');b.hidden=false;b.onclick=()=>setLang(LANG==='en'?'zh':'en')}
+new ResizeObserver(()=>drawCurve()).observe(document.getElementById('curve'));go(0);if(LANG==='en')setLang('en');
 }
 </script></body></html>

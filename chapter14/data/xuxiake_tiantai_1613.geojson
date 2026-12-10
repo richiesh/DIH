@@ -19,7 +19,11 @@
     "quote": "雲散日朗，人意山光，俱有喜態",
     "emotion": "喜悦",
     "intensity": 3,
-    "valence": 1
+    "valence": 1,
+    "place_en": "West Gate of Ninghai",
+    "modern_en": "Ninghai county town, Ningbo",
+    "quote_en": "Clouds part, the sun shines; people and mountains alike look joyful.",
+    "emotion_en": "Joy"
    }
   },
   {
@@ -40,7 +44,11 @@
     "quote": "聞此於菟夾道，月傷數十人",
     "emotion": "惊惧",
     "intensity": 2,
-    "valence": -1
+    "valence": -1,
+    "place_en": "Lianghuang Mountain",
+    "modern_en": "Lianghuangshan area, western Ninghai",
+    "quote_en": "Tigers are said to line the road, injuring dozens each month.",
+    "emotion_en": "Fear/Awe"
    }
   },
   {
@@ -61,7 +69,11 @@
     "quote": "翠叢中山鵑映發，令人攀歷忘苦",
     "emotion": "赞叹",
     "intensity": 2,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Songmen Ridge",
+    "modern_en": "Ridge on the Ninghai–Tiantai border",
+    "quote_en": "Azaleas glow among the green; one forgets the toil of climbing.",
+    "emotion_en": "Admiration"
    }
   },
   {
@@ -82,7 +94,11 @@
     "quote": "又十五里，飯於筋竹庵",
     "emotion": "平静",
     "intensity": 1,
-    "valence": 0
+    "valence": 0,
+    "place_en": "Jinzhu Hermitage",
+    "modern_en": "Jinzhu area, Shiliang town, Tiantai",
+    "quote_en": "Fifteen li further, we ate at Jinzhu Hermitage.",
+    "emotion_en": "Calm"
    }
   },
   {
@@ -103,7 +119,11 @@
     "quote": "深山荒寂，泉轟風動，路絕旅人",
     "emotion": "艰辛",
     "intensity": 2,
-    "valence": -1
+    "valence": -1,
+    "place_en": "Mituo Hermitage",
+    "modern_en": "Hollow on the north slope of Mt Tiantai",
+    "quote_en": "Deep, desolate mountains; springs roar, wind stirs, no travellers on the road.",
+    "emotion_en": "Hardship"
    }
   },
   {
@@ -124,7 +144,11 @@
     "quote": "聞明星滿天，喜不成寐",
     "emotion": "喜悦",
     "intensity": 3,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Tianfeng Temple",
+    "modern_en": "Below Huading Peak, Tiantai",
+    "quote_en": "Hearing the sky was full of stars, I was too happy to sleep.",
+    "emotion_en": "Joy"
    }
   },
   {
@@ -145,7 +169,11 @@
     "quote": "四山回映，琪花玉樹，玲瓏彌望",
     "emotion": "赞叹",
     "intensity": 3,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Huading Peak",
+    "modern_en": "Huading, main peak of Mt Tiantai",
+    "quote_en": "Mountains all around reflect each other; jade-like flowers and trees as far as the eye can see.",
+    "emotion_en": "Admiration"
    }
   },
   {
@@ -166,7 +194,11 @@
     "quote": "仰視石樑飛瀑，忽在天際",
     "emotion": "赞叹",
     "intensity": 3,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Shiliang (Upper & Lower Fangguang)",
+    "modern_en": "Shiliang Waterfall",
+    "quote_en": "Looking up, the stone bridge and waterfall seem suddenly in the sky.",
+    "emotion_en": "Admiration"
    }
   },
   {
@@ -187,7 +219,11 @@
     "quote": "余赤足跳草莽中，揉木緣崖",
     "emotion": "喜悦",
     "intensity": 2,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Broken Bridge & Pearl Curtain Falls",
+    "modern_en": "Waterfall group near Shiliang",
+    "quote_en": "Barefoot I leapt through the grass, clutching trees along the cliff.",
+    "emotion_en": "Joy"
    }
   },
   {
@@ -208,7 +244,11 @@
     "quote": "下瞰深潭，毛骨俱悚",
     "emotion": "惊惧",
     "intensity": 2,
-    "valence": -1
+    "valence": -1,
+    "place_en": "Shiliang (crossing the bridge)",
+    "modern_en": "Shiliang stone bridge",
+    "quote_en": "Looking down into the deep pool, my hair stood on end.",
+    "emotion_en": "Fear/Awe"
    }
   },
   {
@@ -229,7 +269,11 @@
     "quote": "鶴巢於上，傳聲嘹嚦",
     "emotion": "平静",
     "intensity": 2,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Wannian Temple",
+    "modern_en": "Wannian Temple, Tiantai",
+    "quote_en": "Cranes nest above; their calls ring out clear.",
+    "emotion_en": "Calm"
    }
   },
   {
@@ -250,7 +294,11 @@
     "quote": "與雲峰相見，如遇故知",
     "emotion": "喜悦",
     "intensity": 2,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Guoqing Temple",
+    "modern_en": "Guoqing Temple, Tiantai",
+    "quote_en": "Meeting Yunfeng again was like meeting an old friend.",
+    "emotion_en": "Joy"
    }
   },
   {
@@ -271,7 +319,11 @@
     "quote": "青松紫蕊……可稱奇絕",
     "emotion": "赞叹",
     "intensity": 3,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Mingyan Cliff",
+    "modern_en": "Hanmingyan area, Jietou town, Tiantai",
+    "quote_en": "Green pines and purple blossoms … truly a marvel.",
+    "emotion_en": "Admiration"
    }
   },
   {
@@ -292,7 +344,11 @@
     "quote": "壁上鑿孔以行……神魄為動",
     "emotion": "惊惧",
     "intensity": 3,
-    "valence": -1
+    "valence": -1,
+    "place_en": "Hanyan Cliff",
+    "modern_en": "Hanyan Cave, Jietou town, Tiantai",
+    "quote_en": "Holes cut in the rock wall to walk on … my spirit trembled.",
+    "emotion_en": "Fear/Awe"
    }
   },
   {
@@ -313,7 +369,11 @@
     "quote": "信桃源誤人也",
     "emotion": "失望",
     "intensity": 2,
-    "valence": -1
+    "valence": -1,
+    "place_en": "Taoyuan & Pingtou Pool",
+    "modern_en": "Taoyuan area, Tiantai (exact site uncertain)",
+    "quote_en": "Truly, \"Peach Blossom Spring\" leads people astray.",
+    "emotion_en": "Disappointment"
    }
   },
   {
@@ -334,7 +394,11 @@
     "quote": "勝已一日盡矣",
     "emotion": "赞叹",
     "intensity": 3,
-    "valence": 1
+    "valence": 1,
+    "place_en": "Qiongtai & Twin Gates",
+    "modern_en": "Qiongtai Fairy Valley, Tiantai",
+    "quote_en": "All the finest sights were seen in a single day.",
+    "emotion_en": "Admiration"
    }
   },
   {
@@ -355,7 +419,11 @@
     "quote": "所謂玉京洞、金錢池、洗腸井，俱無甚奇",
     "emotion": "失望",
     "intensity": 1,
-    "valence": -1
+    "valence": -1,
+    "place_en": "Chicheng Mountain",
+    "modern_en": "Chicheng Mountain, Tiantai",
+    "quote_en": "The so-called Jade Capital Cave, Coin Pool and Gut-Washing Well were nothing special.",
+    "emotion_en": "Disappointment"
    }
   }
  ]
