@@ -24,7 +24,7 @@
 | `prompts/` | 提示词卡 P1—P6、浙江案例专用卡与人智协同日志模板 |
 | `templates/` | 参考实现：`leaflet_emotion_map.html`（徐霞客天台动态情感地图，替换其中 CSV 即可用于自己的项目） |
 | `guides/` | 操作指南索引（StoryMapJS 步骤、演示视频位置） |
-| `web/` | 第14章互动教学网页（离线版，打开 `web/index.html`） |
+| `web/` | 第14章互动教学网页（浙江案例版；离线打开 `web/index.html`） |
 | `practice/zhenghe/` | 练习数据：郑和七下西洋 StoryMap 数据集、分步说明、演示视频、StoryMap 预览与情感地图 |
 | `advanced/` | 进阶与参考：QGIS、历史地图配准、地名辞典、长征动态地图、多智能体等 |
 
