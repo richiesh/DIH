@@ -1,0 +1,309 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.17,
+     30.83
+    ]
+   },
+   "properties": {
+    "id": "C01",
+    "time": "距今约4200年",
+    "place": "钱山漾",
+    "title": "钱山漾的绢片与丝带",
+    "function": "起源",
+    "certainty": "实证",
+    "source": "中国社会科学网《考古实证：5000多年前中国先民已育蚕制丝》（2022）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.58,
+     30.0
+    ]
+   },
+   "properties": {
+    "id": "C02",
+    "time": "春秋末期",
+    "place": "山阴故水道",
+    "title": "山阴故水道",
+    "function": "开凿",
+    "certainty": "较可能",
+    "source": "杭州网《萧山唯一的世界文化遗产》（2019），据《越绝书》等记载"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.5,
+     29.98
+    ]
+   },
+   "properties": {
+    "id": "C03",
+    "time": "东汉永和五年（140）",
+    "place": "鉴湖",
+    "title": "马臻筑堤成鉴湖",
+    "function": "开凿",
+    "certainty": "实证",
+    "source": "杭州网（2019）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.22,
+     30.21
+    ]
+   },
+   "properties": {
+    "id": "C04",
+    "time": "西晋（约300年）",
+    "place": "西兴运河",
+    "title": "贺循开西兴运河",
+    "function": "开凿",
+    "certainty": "实证",
+    "source": "杭州网（2019）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.55,
+     29.87
+    ]
+   },
+   "properties": {
+    "id": "C05",
+    "time": "唐开元二十六年（738）",
+    "place": "明州",
+    "title": "设立明州",
+    "function": "港口",
+    "certainty": "实证",
+    "source": "中国社会科学网《宁波：中国海洋文化重地》（2025）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.47,
+     30.06
+    ]
+   },
+   "properties": {
+    "id": "C06",
+    "time": "唐元和十年（815）",
+    "place": "运道塘",
+    "title": "孟简筑运道塘",
+    "function": "开凿",
+    "certainty": "实证",
+    "source": "杭州网（2019）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     130.4,
+     33.59
+    ]
+   },
+   "properties": {
+    "id": "C07",
+    "time": "晚唐",
+    "place": "明州→日本",
+    "title": "张友信的东海航路",
+    "function": "外销",
+    "certainty": "较可能",
+    "source": "中国社会科学网（2025）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     126.55,
+     37.97
+    ]
+   },
+   "properties": {
+    "id": "C08",
+    "time": "宋代",
+    "place": "明州→高丽",
+    "title": "万斛神舟出使高丽",
+    "function": "外销",
+    "certainty": "较可能",
+    "source": "中国社会科学网（2025）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.17,
+     30.23
+    ]
+   },
+   "properties": {
+    "id": "C09",
+    "time": "南宋绍兴八年（1138）",
+    "place": "临安",
+    "title": "定都临安",
+    "function": "港口",
+    "certainty": "较可能",
+    "source": "杭州网（2019）；运河史通论，需与专著核对"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.59,
+     30.003
+    ]
+   },
+   "properties": {
+    "id": "C10",
+    "time": "南宋宝祐四年（1256）",
+    "place": "八字桥",
+    "title": "八字桥重建",
+    "function": "遗产",
+    "certainty": "较可能",
+    "source": "桥柱题刻（待核）；大运河世界遗产名录"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.546,
+     29.872
+    ]
+   },
+   "properties": {
+    "id": "C11",
+    "time": "元代",
+    "place": "永丰库",
+    "title": "永丰库的瓷器与波斯陶片",
+    "function": "外销",
+    "certainty": "实证",
+    "source": "中国社会科学网（2025）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.221,
+     30.213
+    ]
+   },
+   "properties": {
+    "id": "C12",
+    "time": "清代",
+    "place": "西兴过塘行码头",
+    "title": "过塘行：钱塘江与运河之间的转运",
+    "function": "遗产",
+    "certainty": "实证",
+    "source": "杭州网《大运河申遗进入冲刺》（2013）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.165,
+     51.503
+    ]
+   },
+   "properties": {
+    "id": "C14",
+    "time": "1851年",
+    "place": "伦敦",
+    "title": "辑里湖丝赴伦敦",
+    "function": "外销",
+    "certainty": "待考",
+    "source": "常见说法，待核"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.558,
+     29.877
+    ]
+   },
+   "properties": {
+    "id": "C13",
+    "time": "清咸丰三年（1853）",
+    "place": "庆安会馆",
+    "title": "庆安会馆",
+    "function": "遗产",
+    "certainty": "实证",
+    "source": "中国社会科学网（2025）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.161,
+     30.226
+    ]
+   },
+   "properties": {
+    "id": "C15",
+    "time": "2009年",
+    "place": "中国丝绸博物馆",
+    "title": "蚕桑丝织技艺列入人类非遗",
+    "function": "遗产",
+    "certainty": "实证",
+    "source": "联合国教科文组织非遗名录（2009）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.553,
+     29.874
+    ]
+   },
+   "properties": {
+    "id": "C16",
+    "time": "2014年6月22日",
+    "place": "宁波三江口",
+    "title": "中国大运河列入世界遗产",
+    "function": "遗产",
+    "certainty": "实证",
+    "source": "杭州网（2019）"
+   }
+  }
+ ]
+}

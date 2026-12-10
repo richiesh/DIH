@@ -1,0 +1,252 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.78,
+     32.06
+    ]
+   },
+   "properties": {
+    "id": "W01",
+    "time": "约1592年",
+    "place": "南京（金陵世德堂）",
+    "type": "文本",
+    "event": "世德堂本《西游记》刊行",
+    "certainty": "较可能",
+    "source": "通行文学史说法，需与版本学研究核对"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.13,
+     51.51
+    ]
+   },
+   "properties": {
+    "id": "W02",
+    "time": "1942年",
+    "place": "伦敦",
+    "type": "翻译",
+    "event": "韦利节译本 Monkey",
+    "certainty": "实证",
+    "source": "译本版权页"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -87.6,
+     41.79
+    ]
+   },
+   "properties": {
+    "id": "W03",
+    "time": "1977—1983年",
+    "place": "芝加哥",
+    "type": "翻译",
+    "event": "余国藩全译本",
+    "certainty": "实证",
+    "source": "译本版权页"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     116.32,
+     39.93
+    ]
+   },
+   "properties": {
+    "id": "W04",
+    "time": "1982—1986年",
+    "place": "北京",
+    "type": "翻译",
+    "event": "詹纳尔译本",
+    "certainty": "实证",
+    "source": "译本版权页"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.13,
+     51.51
+    ]
+   },
+   "properties": {
+    "id": "W05",
+    "time": "2021年",
+    "place": "伦敦",
+    "type": "翻译",
+    "event": "蓝诗玲译本 Monkey King",
+    "certainty": "实证",
+    "source": "译本版权页"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.93,
+     22.54
+    ]
+   },
+   "properties": {
+    "id": "W06",
+    "time": "2014年",
+    "place": "深圳",
+    "type": "研发",
+    "event": "游戏科学成立",
+    "certainty": "实证",
+    "source": "搜狐《〈黑神话：悟空〉开发团队到底是出自深圳还是杭州？》（2024）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.16,
+     30.27
+    ]
+   },
+   "properties": {
+    "id": "W07",
+    "time": "2018年",
+    "place": "杭州",
+    "type": "研发",
+    "event": "杭州团队成立，项目确定",
+    "certainty": "实证",
+    "source": "搜狐（2024）；杭州网《敢问路在何方？》（2024）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     113.18,
+     39.57
+    ]
+   },
+   "properties": {
+    "id": "W08",
+    "time": "2024年（发售前后公开）",
+    "place": "山西（27处）",
+    "type": "取景",
+    "event": "山西古建取景",
+    "certainty": "实证",
+    "source": "人民日报客户端《金台观晋》（2024）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.0976,
+     30.2417
+    ]
+   },
+   "properties": {
+    "id": "W09",
+    "time": "2024年",
+    "place": "杭州灵隐寺",
+    "type": "取景",
+    "event": "灵隐寺神兽元素",
+    "certainty": "较可能",
+    "source": "杭州网《游戏场景深度取材中国名山大川千年古刹》（2024）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.51,
+     27.93
+    ]
+   },
+   "properties": {
+    "id": "W10",
+    "time": "2024年",
+    "place": "丽水景宁时思寺",
+    "type": "取景",
+    "event": "时思寺与大漈",
+    "certainty": "实证",
+    "source": "潮新闻（2024）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.16,
+     30.27
+    ]
+   },
+   "properties": {
+    "id": "W11",
+    "time": "2024-08-20",
+    "place": "全球（发行源：杭州）",
+    "type": "发行",
+    "event": "全球同步发售",
+    "certainty": "实证",
+    "source": "Game Developer（2024）；Engadget（2024）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -0.13,
+     51.51
+    ]
+   },
+   "properties": {
+    "id": "W12",
+    "time": "2024-11-21",
+    "place": "伦敦",
+    "type": "奖项",
+    "event": "金摇杆奖年度终极游戏",
+    "certainty": "实证",
+    "source": "GamesRadar+（2024）"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -118.27,
+     34.04
+    ]
+   },
+   "properties": {
+    "id": "W13",
+    "time": "2024-12-12（北京时间13日）",
+    "place": "洛杉矶",
+    "type": "奖项",
+    "event": "TGA最佳动作游戏与玩家之声",
+    "certainty": "实证",
+    "source": "杭州市政府英文网 ehangzhou（2024）"
+   }
+  }
+ ]
+}

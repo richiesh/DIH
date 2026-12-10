@@ -1,0 +1,362 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.43,
+     29.29
+    ]
+   },
+   "properties": {
+    "id": "T01",
+    "date": "1613-05-19",
+    "place": "宁海西门",
+    "modern": "宁波市宁海县城",
+    "status": "已核",
+    "quote": "雲散日朗，人意山光，俱有喜態",
+    "emotion": "喜悦",
+    "intensity": 3,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.3,
+     29.25
+    ]
+   },
+   "properties": {
+    "id": "T02",
+    "date": "1613-05-19",
+    "place": "梁隍山",
+    "modern": "宁海县西部梁皇山一带",
+    "status": "待考",
+    "quote": "聞此於菟夾道，月傷數十人",
+    "emotion": "惊惧",
+    "intensity": 2,
+    "valence": -1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.22,
+     29.23
+    ]
+   },
+   "properties": {
+    "id": "T03",
+    "date": "1613-05-20",
+    "place": "松門嶺",
+    "modern": "宁海—天台交界山岭",
+    "status": "候选",
+    "quote": "翠叢中山鵑映發，令人攀歷忘苦",
+    "emotion": "赞叹",
+    "intensity": 2,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.14,
+     29.23
+    ]
+   },
+   "properties": {
+    "id": "T04",
+    "date": "1613-05-20",
+    "place": "筋竹庵",
+    "modern": "天台县石梁镇筋竹一带",
+    "status": "候选",
+    "quote": "又十五里，飯於筋竹庵",
+    "emotion": "平静",
+    "intensity": 1,
+    "valence": 0
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.1,
+     29.25
+    ]
+   },
+   "properties": {
+    "id": "T05",
+    "date": "1613-05-20",
+    "place": "彌陀庵",
+    "modern": "天台山北麓山坳",
+    "status": "待考",
+    "quote": "深山荒寂，泉轟風動，路絕旅人",
+    "emotion": "艰辛",
+    "intensity": 2,
+    "valence": -1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.09,
+     29.25
+    ]
+   },
+   "properties": {
+    "id": "T06",
+    "date": "1613-05-21",
+    "place": "天封寺",
+    "modern": "天台县华顶山下",
+    "status": "候选",
+    "quote": "聞明星滿天，喜不成寐",
+    "emotion": "喜悦",
+    "intensity": 3,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.11,
+     29.25
+    ]
+   },
+   "properties": {
+    "id": "T07",
+    "date": "1613-05-22",
+    "place": "華頂",
+    "modern": "天台山主峰华顶",
+    "status": "候选",
+    "quote": "四山回映，琪花玉樹，玲瓏彌望",
+    "emotion": "赞叹",
+    "intensity": 3,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.06,
+     29.26
+    ]
+   },
+   "properties": {
+    "id": "T08",
+    "date": "1613-05-22",
+    "place": "石樑（上、下方廣）",
+    "modern": "石梁飞瀑",
+    "status": "候选",
+    "quote": "仰視石樑飛瀑，忽在天際",
+    "emotion": "赞叹",
+    "intensity": 3,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.07,
+     29.27
+    ]
+   },
+   "properties": {
+    "id": "T09",
+    "date": "1613-05-22",
+    "place": "斷橋、珠簾水",
+    "modern": "石梁附近溪谷瀑布群",
+    "status": "待考",
+    "quote": "余赤足跳草莽中，揉木緣崖",
+    "emotion": "喜悦",
+    "intensity": 2,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.06,
+     29.26
+    ]
+   },
+   "properties": {
+    "id": "T10",
+    "date": "1613-05-23",
+    "place": "石樑（過梁）",
+    "modern": "石梁飞瀑·石梁",
+    "status": "候选",
+    "quote": "下瞰深潭，毛骨俱悚",
+    "emotion": "惊惧",
+    "intensity": 2,
+    "valence": -1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.01,
+     29.22
+    ]
+   },
+   "properties": {
+    "id": "T11",
+    "date": "1613-05-23",
+    "place": "萬年寺",
+    "modern": "天台县万年寺",
+    "status": "候选",
+    "quote": "鶴巢於上，傳聲嘹嚦",
+    "emotion": "平静",
+    "intensity": 2,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.04,
+     29.17
+    ]
+   },
+   "properties": {
+    "id": "T12",
+    "date": "1613-05-23",
+    "place": "國清寺",
+    "modern": "天台县国清寺",
+    "status": "已核",
+    "quote": "與雲峰相見，如遇故知",
+    "emotion": "喜悦",
+    "intensity": 2,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.83,
+     29.08
+    ]
+   },
+   "properties": {
+    "id": "T13",
+    "date": "1613-05-24",
+    "place": "明岩",
+    "modern": "天台县街头镇寒明岩一带",
+    "status": "候选",
+    "quote": "青松紫蕊……可稱奇絕",
+    "emotion": "赞叹",
+    "intensity": 3,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.82,
+     29.07
+    ]
+   },
+   "properties": {
+    "id": "T14",
+    "date": "1613-05-25",
+    "place": "寒岩",
+    "modern": "天台县街头镇寒岩",
+    "status": "候选",
+    "quote": "壁上鑿孔以行……神魄為動",
+    "emotion": "惊惧",
+    "intensity": 3,
+    "valence": -1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     120.95,
+     29.12
+    ]
+   },
+   "properties": {
+    "id": "T15",
+    "date": "1613-05-25",
+    "place": "桃源、坪頭潭",
+    "modern": "天台县桃源一带（具体待考）",
+    "status": "待考",
+    "quote": "信桃源誤人也",
+    "emotion": "失望",
+    "intensity": 2,
+    "valence": -1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.01,
+     29.19
+    ]
+   },
+   "properties": {
+    "id": "T16",
+    "date": "1613-05-26",
+    "place": "瓊台、雙闕",
+    "modern": "天台县琼台仙谷",
+    "status": "候选",
+    "quote": "勝已一日盡矣",
+    "emotion": "赞叹",
+    "intensity": 3,
+    "valence": 1
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.05,
+     29.16
+    ]
+   },
+   "properties": {
+    "id": "T17",
+    "date": "1613-05-27",
+    "place": "赤城",
+    "modern": "天台县赤城山",
+    "status": "已核",
+    "quote": "所謂玉京洞、金錢池、洗腸井，俱無甚奇",
+    "emotion": "失望",
+    "intensity": 1,
+    "valence": -1
+   }
+  }
+ ]
+}

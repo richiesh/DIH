@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>动态GIS—情感地图模板 · 郑和七下西洋</title>
+<title>动态GIS—情感地图模板 · 徐霞客游天台山（1613）</title>
 <!-- 《数智人文方法与实践》第14章 参考实现：单文件，双击即可在浏览器打开（需联网加载 Leaflet 与 OpenStreetMap 底图）。
      换成自己的项目：只需替换下方 <script id="data" type="text/csv"> 中的 CSV。
      必需列：order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type
+     可选列：valence（+1/0/-1，有此列时曲线画“正负×强度”）、media_url
      坐标系：WGS 84（EPSG:4326）。不要直接粘贴高德/百度坐标（GCJ-02/BD-09），否则点位会偏移数百米。 -->
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
@@ -22,42 +23,29 @@ aside h2{font-size:19px;margin:4px 0}.meta{font-size:13px;color:#53646b}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
 @media(max-width:760px){.main{grid-template-columns:1fr;height:auto}#map{height:55vh}aside{border-left:0}}
 </style></head><body>
-<header><h1 id="ttl">郑和七下西洋（1405—1433）动态情感地图</h1><p>坐标为现代参照点（WGS 84）；虚线为示意航线；情感为对史料叙述语气的教学编码，不代表人物真实心理。</p></header>
+<header><h1 id="ttl">跟着徐霞客游天台：《游天台山日记》动态情感地图（1613年5月19日—27日）</h1><p>坐标为今地参考点的教学近似值（WGS 84），需核验；虚线为按日记顺序连接的示意行程；情感为对原文语气的教学编码。</p></header>
 <div class="main"><div id="map"></div><aside id="card"></aside></div>
 <div class="bar"><button id="prev">‹ 上一个</button><button id="play">▶ 播放</button><input type="range" id="rng" min="0" value="0"><button id="next">下一个 ›</button></div>
 <svg id="curve" aria-label="情感强度曲线"></svg>
 <script id="data" type="text/csv">
-lat,lng,event_id,voyage,order,date_text,date_iso,date_precision,place_id,place,modern_place,route_type,characters,event_type,title,text,source,emotion,intensity,emotion_subject,certainty,core,media_url
-32.06,118.78,E01,1,1,永乐三年六月己卯（1405-07-11）,1405-07-11,日,P01,南京（明京师）,江苏南京,节点,C01;C03;C04,诏令,永乐帝敕命出使西洋,永乐帝命郑和、王景弘等率船队“通使西洋”，七下西洋由此开端。,《明史·郑和传》；《明太宗实录》,庄严/期待,2,史书叙述,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/8/8b/Jinghai_Si_-_Zheng_He_Memorial_Hall_-_P1070465.JPG
-32.072,118.735,E02,1,2,永乐三年秋（1405年秋）,1405-09-01,季,P02,龙江宝船厂,南京宝船厂遗址公园,节点,C03,造船,宝船出龙江,龙江宝船厂建造的大型海船驶出长江。宝船尺度史载“长四十四丈”，学界对其真实规模仍有争议。,《明史·郑和传》；南京宝船厂遗址考古,期待,2,教学阐释,较可能,Y,https://upload.wikimedia.org/wikipedia/commons/7/79/Nanjing_Treasure_Boat_-_P1070978.JPG
-31.512,121.302,E03,1,3,永乐三年冬（1405年冬）,1405-11-01,季,P03,刘家港,江苏太仓浏河镇,实证,C03;C04,集结,刘家港集结出海,船队在太仓刘家港集结，首航宝船六十二艘、将士二万七千八百余人。,《明史·郑和传》；刘家港天妃宫碑,庄严/期待,3,史书叙述,可确认,Y,
-25.96,119.52,E04,1,4,1405年冬—1406年初,1405-12-15,月,P04,长乐太平港,福建福州长乐区,实证,C03,候风,长乐太平港候风开洋,船队南下福建长乐太平港，等待东北季风，再由闽江口五虎门驶向外洋。,《天妃灵应之记》碑；Treasure voyages 综述,期待,1,教学阐释,较可能,Y,
-13.88,109.11,E05,1,5,1406年,1406-01-15,年,P06,占城,越南归仁附近（毗阇耶故地）,示意,C03,抵达,首站占城,船队抵达占城，这里是此后历次航行南下的第一站。,马欢《瀛涯胜览》“占城国”条,友好/交流,1,史书叙述,较可能,N,https://upload.wikimedia.org/wikipedia/commons/b/bd/Mao_Kun_map_-_Singapore.png
--6.9,112.06,E06,1,6,1406年,1406-06-01,年,P07,爪哇（满者伯夷）,印尼东爪哇杜板（Tuban）,示意,C03,冲突,爪哇内战中的使团遇害,爪哇东西二王交战，明朝使团随员在战乱中遇害；此后爪哇遣使谢罪，以黄金赔偿。,《明史·外国传·爪哇》；Treasure voyages 综述,紧张/冲突,2,史书叙述,较可能,N,
-11.25,75.78,E07,1,7,1406—1407年,1406-12-01,年,P13,古里,印度科泽科德（Kozhikode）,示意,C03,抵达,抵达古里,船队抵达印度西南海岸的古里，这是前三次航行的终点。,《明史·外国传·古里》；《瀛涯胜览》,惊奇,2,史书叙述,较可能,Y,https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png
--2.99,104.76,E08,1,8,永乐五年（1407）,1407-03-01,年,P08,旧港,印尼巨港（Palembang）,实证,C03;C10,冲突,旧港擒陈祖义,归航途中，船队在旧港击败陈祖义的武装，将其擒获押解回国。,《明史·郑和传》,紧张/冲突,3,史书叙述,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/b/bd/Mao_Kun_map_-_Singapore.png
-32.06,118.78,E09,1,9,永乐五年九月（1407-10-02）,1407-10-02,日,P01,南京（明京师）,江苏南京,节点,C01;C03;C10,归国,首航归国复命,船队返回南京复命，陈祖义伏诛。首航历时约两年。,《明太宗实录》；Treasure voyages 综述,庄严,2,史书叙述,可确认,N,
-11.25,75.78,E10,2,10,1408—1409年,1408-06-01,年,P13,古里,印度科泽科德（Kozhikode）,示意,C03,外交,册封古里国王并立碑,第二次航行中，明朝册封古里国王并在当地立碑纪事。郑和是否亲行本次航行，学界有不同意见。,《明史·外国传·古里》；Treasure voyages 综述,友好/交流,2,史书叙述,较可能,Y,https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png
-6.03,80.22,E11,3,11,碑署永乐七年二月（1409），约1410年竖立,1410-01-15,年,P11,锡兰山（别罗里）,斯里兰卡加勒（Galle）,实证,C03;C04,立碑,加勒“布施锡兰山佛寺碑”,船队在锡兰山布施佛寺并立碑，碑文以汉文、泰米尔文、波斯文三种文字写成，1911年在加勒发现，现藏科伦坡国家博物馆。,碑刻原物；Treasure voyages 综述,友好/交流,3,碑文叙述,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/5/5e/Gall_Trilingual_Inscription.jpg
-6.89,79.92,E12,3,12,永乐九年（1411）,1411-01-15,年,P12,锡兰山王城,斯里兰卡科特（Kotte）,实证,C03;C11,冲突,锡兰山之役,锡兰山统治者亚烈苦奈儿与船队冲突。郑和率约二千人攻入王城，俘获亚烈苦奈儿及其家属。,《明史·郑和传》；Treasure voyages 综述,紧张/冲突,3,史书叙述,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png
-32.06,118.78,E13,3,13,永乐九年六月（1411-07-06）,1411-07-06,日,P01,南京（明京师）,江苏南京,节点,C01;C03;C11,归国,献俘与释放,船队返京献俘。永乐帝赦免亚烈苦奈儿，送其回国，另立新王。,《明太宗实录》；Treasure voyages 综述,庄严,1,史书叙述,可确认,N,
-2.19,102.25,E14,4,14,1413年冬—1414年,1414-02-01,年,P09,满剌加,马来西亚马六甲,实证,C03;C07,中转,满剌加“官厂”,马欢首次随行担任通事。他记载船队在满剌加设立仓储“官厂”，分䑸船只在此汇合候风。,马欢《瀛涯胜览》“满剌加国”条,友好/交流,2,游记叙述,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/c/c9/%E9%A9%AC%E5%85%AD%E7%94%B2%E4%B8%89%E5%AE%9D%E5%BA%99.JPG
-27.07,56.46,E15,4,15,约1414年,1414-09-01,年,P14,忽鲁谟斯,伊朗霍尔木兹岛,示意,C03;C07,抵达,首达忽鲁谟斯,船队首次越过古里，抵达波斯湾口的忽鲁谟斯。,《瀛涯胜览》“忽鲁谟斯国”条；Treasure voyages 综述,惊奇,3,游记叙述,较可能,Y,https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png
-23.64,90.6,E16,4,16,永乐十二年（1414）,1414-09-20,年,P15,榜葛剌,孟加拉国索纳尔冈（Sonargaon）,示意,C13,朝贡,榜葛剌贡“麒麟”,榜葛剌使团携长颈鹿入贡，朝野以为祥瑞“麒麟”，沈度作《瑞应麒麟图》。,沈度《瑞应麒麟图》题记,惊奇,3,画作题颂,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/5/50/Tribute_Giraffe_with_Attendant.jpg
-5.17,97.15,E17,4,17,永乐十三年（1415）,1415-03-01,年,P10,苏门答剌,印尼亚齐洛克肖马韦附近（须文答剌—巴赛）,实证,C03;C12,冲突,苏门答剌擒苏干剌,船队在苏门答剌击败叛乱首领苏干剌，将其擒获，押回京师处决。,《明史·郑和传》；Treasure voyages 综述,紧张/冲突,3,史书叙述,可确认,N,
-32.06,118.78,E18,4,18,永乐十三年七月（1415-08-12）,1415-08-12,日,P01,南京（明京师）,江苏南京,节点,C03,归国,第四次归国,船队返回南京，同行有多国使臣。,Treasure voyages 综述,庄严,1,教学阐释,可确认,N,
-24.919,118.622,E19,5,19,永乐十五年五月十六日（1417）,1417-06-01,日,P05,泉州,福建泉州灵山圣墓,实证,C03,祭祀,泉州灵山圣墓行香,出发前，郑和在泉州灵山圣墓行香祈求平安，当地立有行香碑记其事。,泉州灵山圣墓郑和行香碑,庄严,2,碑文叙述,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/7/71/Lingshan_Islamic_Cemetery_-_two_worthies_-_Zheng_He_stele_-_explanation_-_DSCF8420.JPG
-2.04,45.34,E20,5,20,约1418年,1418-03-01,年,P16,木骨都束,索马里摩加迪沙,示意,C03,抵达,首达东非木骨都束,船队抵达东非木骨都束，这是七下西洋第一次到达非洲。,《明史·外国传》；Treasure voyages 综述,惊奇,3,教学阐释,较可能,Y,https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png
--3.22,40.12,E21,5,21,约1418年,1418-05-01,年,P17,麻林,肯尼亚马林迪,示意,C03,外交,护送麻林使臣,船队护送东非麻林等国使臣回国。东非沿岸遗址出土的明代瓷器，被认为与此次航行有关。,Treasure voyages 综述；东非考古报告,友好/交流,2,教学阐释,较可能,N,
-12.79,45.03,E22,5,22,1419年1月,1419-01-15,月,P18,阿丹,也门亚丁,示意,C03,抵达,中国船至阿丹,阿拉伯史料记载，1419年1月中国船只抵达亚丁海岸。,阿拉伯史料（据 Treasure voyages 综述）,惊奇,2,史书叙述,较可能,N,
-5.17,97.15,E23,6,23,1421—1422年,1421-09-01,年,P10,苏门答剌,印尼亚齐洛克肖马韦附近（须文答剌—巴赛）,实证,C03;C06,外交,护送十六国使臣并分䑸,船队护送十六国使臣回国，在苏门答剌分为数䑸，周满率分䑸前往阿丹。,《明史·郑和传》；Treasure voyages 综述,友好/交流,2,史书叙述,较可能,N,
-32.06,118.78,E24,6,24,永乐二十二年（1424）,1424-08-12,日,P01,南京（明京师）,江苏南京,节点,C01;C03,停航,永乐帝驾崩，下西洋暂停,永乐帝驾崩，新君下令停止下西洋。郑和后任南京守备。,《明仁宗实录》；《明史·郑和传》,哀思/告别,2,教学阐释,可确认,N,
-32.06,118.78,E25,7,25,宣德五年闰十二月（1431-01-19）,1431-01-19,日,P01,南京（明京师）,江苏南京,节点,C02;C03;C04,诏令,宣德帝重启远航,宣德帝下诏，郑和、王景弘再率船队自南京龙湾启航，开始第七次下西洋。,祝允明《前闻记·下西洋》；Treasure voyages 综述,期待,2,史书叙述,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/c/ce/Zheng_He%27s_Treasure_Ship_1.jpg
-31.512,121.302,E26,7,26,宣德六年（1431）,1431-03-01,年,P03,刘家港,江苏太仓浏河镇,实证,C03;C04,立碑,刘家港立《通番事迹碑》,船队在刘家港天妃宫立碑，记述前六次下西洋经历，祈求航行平安。,《娄东刘家港天妃宫石刻通番事迹碑》,庄严,2,碑文叙述,可确认,Y,
-25.96,119.52,E27,7,27,宣德六年冬（1431）,1431-12-01,季,P04,长乐太平港,福建福州长乐区,实证,C03;C04,立碑,长乐立《天妃灵应之记》碑,船队在长乐候风期间立碑，碑文概述七次下西洋的经历，是研究航次的重要一手材料，现存长乐郑和史迹陈列馆。,《天妃灵应之记》碑,庄严,3,碑文叙述,可确认,Y,
-21.42,39.83,E28,7,28,约1432年,1432-08-01,年,P19,天方,沙特麦加,示意,C05;C07,抵达,洪保分䑸遣人赴天方,洪保率分䑸至榜葛剌，并遣马欢等人前往天方（麦加）。,洪保墓志；马欢《瀛涯胜览》“天方国”条,惊奇,3,游记叙述,较可能,Y,https://upload.wikimedia.org/wikipedia/commons/2/29/Voyages_of_Zheng_He.png
-11.25,75.78,E29,7,29,宣德八年（1433）,1433-04-01,年,P13,古里,印度科泽科德（Kozhikode）,示意,C03,逝世,郑和卒于归途,一说郑和于1433年卒于古里一带，一说卒于1435年。南京牛首山现有郑和墓（衣冠冢）。,《明史·郑和传》；学界考证,哀思/告别,3,教学阐释,待考,Y,https://upload.wikimedia.org/wikipedia/commons/d/dc/Zheng_He%27s_tomb%2C_Nanjing.jpg
-31.512,121.302,E30,7,30,宣德八年七月（1433-07-07；07-22复命）,1433-07-07,日,P03,刘家港,江苏太仓浏河镇,节点,C02;C04,归国,船队归国，远航落幕,船队回到太仓，7月22日复命。此后明朝不再组织如此规模的远洋航行。,Treasure voyages 综述,哀思/告别,2,教学阐释,可确认,Y,https://upload.wikimedia.org/wikipedia/commons/7/71/Treasure_Boat_Shipyard_-_map_relief_-_P1080081.JPG
+order,date_text,place,lat,lng,title,text,source,emotion,intensity,certainty,route_type,valence,quote
+1,三月晦（1613-05-19）,宁海西门,29.29,121.43,宁海西门·喜悦,雲散日朗，人意山光，俱有喜態。今地：宁波市宁海县城（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,已核,示意,1,雲散日朗，人意山光，俱有喜態
+2,三月晦（1613-05-19）,梁隍山,29.25,121.3,梁隍山·惊惧,聞此於菟夾道，月傷數十人。今地：宁海县西部梁皇山一带（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,待考,示意,-1,聞此於菟夾道，月傷數十人
+3,四月初一（1613-05-20）,松門嶺,29.23,121.22,松門嶺·赞叹,翠叢中山鵑映發，令人攀歷忘苦。今地：宁海—天台交界山岭（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,2,候选,示意,1,翠叢中山鵑映發，令人攀歷忘苦
+4,四月初一（1613-05-20）,筋竹庵,29.23,121.14,筋竹庵·平静,又十五里，飯於筋竹庵。今地：天台县石梁镇筋竹一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,1,候选,示意,0,又十五里，飯於筋竹庵
+5,四月初一（1613-05-20）,彌陀庵,29.25,121.1,彌陀庵·艰辛,深山荒寂，泉轟風動，路絕旅人。今地：天台山北麓山坳（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,艰辛,2,待考,示意,-1,深山荒寂，泉轟風動，路絕旅人
+6,四月初二（1613-05-21）,天封寺,29.25,121.09,天封寺·喜悦,聞明星滿天，喜不成寐。今地：天台县华顶山下（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,3,候选,示意,1,聞明星滿天，喜不成寐
+7,四月初三（1613-05-22）,華頂,29.25,121.11,華頂·赞叹,四山回映，琪花玉樹，玲瓏彌望。今地：天台山主峰华顶（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,四山回映，琪花玉樹，玲瓏彌望
+8,四月初三（1613-05-22）,石樑（上、下方廣）,29.26,121.06,石樑（上、下方廣）·赞叹,仰視石樑飛瀑，忽在天際。今地：石梁飞瀑（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,仰視石樑飛瀑，忽在天際
+9,四月初三（1613-05-22）,斷橋、珠簾水,29.27,121.07,斷橋、珠簾水·喜悦,余赤足跳草莽中，揉木緣崖。今地：石梁附近溪谷瀑布群（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,待考,示意,1,余赤足跳草莽中，揉木緣崖
+10,四月初四（1613-05-23）,石樑（過梁）,29.26,121.06,石樑（過梁）·惊惧,下瞰深潭，毛骨俱悚。今地：石梁飞瀑·石梁（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,2,候选,示意,-1,下瞰深潭，毛骨俱悚
+11,四月初四（1613-05-23）,萬年寺,29.22,121.01,萬年寺·平静,鶴巢於上，傳聲嘹嚦。今地：天台县万年寺（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,平静,2,候选,示意,1,鶴巢於上，傳聲嘹嚦
+12,四月初四（1613-05-23）,國清寺,29.17,121.04,國清寺·喜悦,與雲峰相見，如遇故知。今地：天台县国清寺（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,喜悦,2,已核,示意,1,與雲峰相見，如遇故知
+13,四月初五（1613-05-24）,明岩,29.08,120.83,明岩·赞叹,青松紫蕊……可稱奇絕。今地：天台县街头镇寒明岩一带（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,青松紫蕊……可稱奇絕
+14,四月初六（1613-05-25）,寒岩,29.07,120.82,寒岩·惊惧,壁上鑿孔以行……神魄為動。今地：天台县街头镇寒岩（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,惊惧,3,候选,示意,-1,壁上鑿孔以行……神魄為動
+15,四月初六（1613-05-25）,桃源、坪頭潭,29.12,120.95,桃源、坪頭潭·失望,信桃源誤人也。今地：天台县桃源一带（具体待考）（待考）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,2,待考,示意,-1,信桃源誤人也
+16,四月初七（1613-05-26）,瓊台、雙闕,29.19,121.01,瓊台、雙闕·赞叹,勝已一日盡矣。今地：天台县琼台仙谷（候选）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,赞叹,3,候选,示意,1,勝已一日盡矣
+17,四月初八（1613-05-27）,赤城,29.16,121.05,赤城·失望,所謂玉京洞、金錢池、洗腸井，俱無甚奇。今地：天台县赤城山（已核）。,徐弘祖《徐霞客游记·游天台山日记》，维基文库公开录文（公有领域），需与校点本核对,失望,1,已核,示意,-1,所謂玉京洞、金錢池、洗腸井，俱無甚奇
 </script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -68,11 +56,11 @@ function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.lengt
  else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=c}
  if(f||row.length){row.push(f);rows.push(row)}const h=rows.shift().map(s=>s.trim().replace(/^﻿/,''));
  return rows.filter(r=>r.length>1).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))}
-const E=parseCSV(document.getElementById('data').textContent.trim()).map(e=>({...e,lat:+e.lat,lng:+e.lng,intensity:+e.intensity||1}))
+const E=parseCSV(document.getElementById('data').textContent.trim()).map(e=>({...e,lat:+e.lat,lng:+e.lng,intensity:+e.intensity||1,valence:e.valence===undefined||e.valence===''?null:+e.valence}))
  .filter(e=>isFinite(e.lat)&&isFinite(e.lng)).sort((a,b)=>(+a.order||0)-(+b.order||0));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // ---------- 2. 情感配色（可按自己的编码手册修改） ----------
-const COLORS={'庄严/期待':'#176870','期待':'#4f9aa3','庄严':'#2c5d73','友好/交流':'#5f9a4f','紧张/冲突':'#c0392b','惊奇':'#c27a2c','哀思/告别':'#7d6b91'};
+const COLORS={'喜悦':'#d08a2c','赞叹':'#176870','平静':'#6f9fa6','艰辛':'#8a6d5a','惊惧':'#c0392b','失望':'#7d6b91','文本':'#2c5d73','翻译':'#4f9aa3','研发':'#176870','取景':'#5f9a4f','发行':'#b5733a','奖项':'#c27a2c','评价':'#7d6b91','起源':'#5f9a4f','开凿':'#2c5d73','港口':'#176870','外销':'#b5733a','遗产':'#7d6b91','庄严/期待':'#176870','期待':'#4f9aa3','庄严':'#2c5d73','友好/交流':'#5f9a4f','紧张/冲突':'#c0392b','惊奇':'#c27a2c','哀思/告别':'#7d6b91'};
 const col=e=>COLORS[e.emotion]||'#888';
 // ---------- 3. 地图 ----------
 const map=L.map('map',{worldCopyJump:true});
@@ -80,7 +68,7 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,att
 const markers=E.map((e,i)=>L.circleMarker([e.lat,e.lng],{radius:4+2*e.intensity,color:'#fff',weight:1.5,fillColor:col(e),fillOpacity:.9}).addTo(map).on('click',()=>go(i)).bindTooltip(esc(e.title)));
 for(let i=1;i<E.length;i++){const a=E[i-1],b=E[i];L.polyline([[a.lat,a.lng],[b.lat,b.lng]],{color:'#b5733a',weight:2,opacity:.7,dashArray:b.route_type==='实证'?null:'6 6'}).addTo(map)}
 map.fitBounds(L.latLngBounds(E.map(e=>[e.lat,e.lng])).pad(0.1));
-const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COLORS).map(([k,v])=>`<div><i style="background:${v}"></i>${esc(k)}</div>`).join('')+'<div>实线＝实证航段；虚线＝示意</div>';return d};lg.addTo(map);
+const lg=L.control({position:'bottomleft'});lg.onAdd=()=>{const d=L.DomUtil.create('div','legend');d.innerHTML=Object.entries(COLORS).filter(([k])=>E.some(e=>e.emotion===k)).map(([k,v])=>`<div><i style="background:${v}"></i>${esc(k)}</div>`).join('')+'<div>实线＝实证路段；虚线＝示意</div>';return d};lg.addTo(map);
 // ---------- 4. 卡片、时间轴、曲线联动 ----------
 let cur=0,timer=null;const rng=document.getElementById('rng');rng.max=E.length-1;
 function go(i){cur=Math.max(0,Math.min(E.length-1,i));const e=E[cur];rng.value=cur;
@@ -89,10 +77,12 @@ function go(i){cur=Math.max(0,Math.min(E.length-1,i));const e=E[cur];rng.value=c
  document.getElementById('card').innerHTML=`<p class="meta">${cur+1}/${E.length} · ${esc(e.date_text)}</p><h2>${esc(e.title)}</h2>
  <p><span class="chip" style="background:${col(e)}">${esc(e.emotion)} · ${e.intensity}</span><span class="chip" style="background:#53646b">${esc(e.certainty)}</span><span class="chip" style="background:#53646b">${esc(e.route_type)}</span></p>
  <p>${esc(e.text)}</p><p class="meta">地点：${esc(e.place)}（${e.lat}, ${e.lng}）<br>依据：${esc(e.source)}</p>${e.media_url?`<p class="meta"><a href="${esc(e.media_url)}" target="_blank" rel="noopener">查看配图（许可待核）</a></p>`:''}`;drawCurve()}
-function drawCurve(){const s=document.getElementById('curve'),W=s.clientWidth,H=s.clientHeight,L0=30,R=12,T=12,B=18;const x=i=>L0+(W-L0-R)*(E.length>1?i/(E.length-1):.5),y=v=>T+(H-T-B)*(1-(v-1)/2);
- s.innerHTML=[1,2,3].map(v=>`<line x1="${L0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3ecec"/><text x="${L0-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#53646b">${v}</text>`).join('')+
- `<polyline fill="none" stroke="#b8d0d2" stroke-width="2" points="${E.map((e,i)=>x(i)+','+y(e.intensity)).join(' ')}"/>`+
- E.map((e,i)=>`<circle data-i="${i}" cx="${x(i)}" cy="${y(e.intensity)}" r="${i===cur?7:4}" fill="${col(e)}" stroke="${i===cur?'#b5733a':'#fff'}" stroke-width="${i===cur?3:1}" style="cursor:pointer"/>`).join('')}
+function drawCurve(){const s=document.getElementById('curve'),W=s.clientWidth,H=s.clientHeight,L0=30,R=12,T=12,B=18;
+ const V=E.some(e=>e.valence!==null),val=e=>V?(e.valence||0)*e.intensity:e.intensity,ticks=V?[-3,0,3]:[1,2,3],lo=ticks[0],hi=ticks[2];
+ const x=i=>L0+(W-L0-R)*(E.length>1?i/(E.length-1):.5),y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
+ s.innerHTML=ticks.map(v=>`<line x1="${L0}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#e3ecec"/><text x="${L0-8}" y="${y(v)+4}" font-size="11" text-anchor="end" fill="#53646b">${v>0&&V?'+'+v:v}</text>`).join('')+
+ `<polyline fill="none" stroke="#b8d0d2" stroke-width="2" points="${E.map((e,i)=>x(i)+','+y(val(e))).join(' ')}"/>`+
+ E.map((e,i)=>`<circle data-i="${i}" cx="${x(i)}" cy="${y(val(e))}" r="${i===cur?7:4}" fill="${col(e)}" stroke="${i===cur?'#b5733a':'#fff'}" stroke-width="${i===cur?3:1}" style="cursor:pointer"/>`).join('')}
 document.getElementById('curve').addEventListener('click',ev=>{const c=ev.target.closest('circle');if(c)go(+c.dataset.i)});
 document.getElementById('prev').onclick=()=>go(cur-1);document.getElementById('next').onclick=()=>go(cur+1);
 rng.oninput=()=>go(+rng.value);

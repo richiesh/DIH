@@ -1,0 +1,296 @@
+{
+ "width": 1200,
+ "height": 720,
+ "calculate_zoom": true,
+ "storymap": {
+  "language": "zh-cn",
+  "map_type": "osm:standard",
+  "map_as_image": false,
+  "slides": [
+   {
+    "type": "overview",
+    "text": {
+     "headline": "一丝一河连世界：浙东运河与丝路",
+     "text": "<p>从湖州钱山漾的丝织品，到西兴、绍兴、宁波的运河与港口，再到东海对岸和遥远的伦敦。坐标为今地参考点，连线为示意；每张幻灯片注明依据与置信。</p>"
+    },
+    "media": {
+     "url": "https://commons.wikimedia.org/w/index.php?search=Grand%20Canal%20Zhejiang&title=Special:MediaSearch&type=image",
+     "credit": "Wikimedia Commons（请自选图片并核对许可）",
+     "caption": "封面图：请替换为许可清楚的运河或丝绸图片"
+    }
+   },
+   {
+    "text": {
+     "headline": "钱山漾的绢片与丝带（距今约4200年）",
+     "text": "<p>钱山漾遗址出土的绢片和丝带，被认为是长江流域出土最早、最完整的丝织品之一。浙北的蚕桑丝织传统由此可以追溯到史前。</p><p>〔依据：中国社会科学网《考古实证：5000多年前中国先民已育蚕制丝》（2022）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 30.83,
+     "lon": 120.17,
+     "name": "钱山漾",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Qianshanyang&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "山阴故水道（春秋末期）",
+     "text": "<p>据记载，范蠡营建山阴城时疏浚了山阴故水道，这是后来浙东运河绍兴段的前身之一。</p><p>〔依据：杭州网《萧山唯一的世界文化遗产》（2019），据《越绝书》等记载；置信：较可能〕</p>"
+    },
+    "location": {
+     "lat": 30.0,
+     "lon": 120.58,
+     "name": "山阴故水道",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Shaoxing%20canal&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "马臻筑堤成鉴湖（东汉永和五年（140））",
+     "text": "<p>会稽太守马臻筑堤汇水成鉴湖（镜湖），为萧山段运河的形成创造了条件。</p><p>〔依据：杭州网（2019）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 29.98,
+     "lon": 120.5,
+     "name": "鉴湖",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Jianhu%20Shaoxing&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "贺循开西兴运河（西晋（约300年））",
+     "text": "<p>会稽内史贺循主持开凿西兴运河，自西兴至会稽，最初用于鉴湖灌溉，后成为浙东运河的主干。</p><p>〔依据：杭州网（2019）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 30.21,
+     "lon": 120.22,
+     "name": "西兴运河",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Xixing%20canal&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "设立明州（唐开元二十六年（738））",
+     "text": "<p>唐朝设立明州。大运河贯通后，明州作为运河与海路交汇的港口，地位日益重要。</p><p>〔依据：中国社会科学网《宁波：中国海洋文化重地》（2025）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 29.87,
+     "lon": 121.55,
+     "name": "明州",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Ningbo%20Sanjiangkou&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "孟简筑运道塘（唐元和十年（815））",
+     "text": "<p>浙东观察使孟简修筑运道塘，为纤夫拉船提供道路，后世的古纤道由此发展而来。</p><p>〔依据：杭州网（2019）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 30.06,
+     "lon": 120.47,
+     "name": "运道塘",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Shaoxing%20ancient%20towpath&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "张友信的东海航路（晚唐）",
+     "text": "<p>明州航海家张友信的商团能造大海船，往来于日本、高丽之间。</p><p>〔依据：中国社会科学网（2025）；置信：较可能〕</p>"
+    },
+    "location": {
+     "lat": 33.59,
+     "lon": 130.4,
+     "name": "明州→日本",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Tang%20dynasty%20ship&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "万斛神舟出使高丽（宋代）",
+     "text": "<p>宋代在宁波建造的大型“万斛神舟”从明州出使高丽，明州成为东亚海上交流的门户。具体年份待核。</p><p>〔依据：中国社会科学网（2025）；置信：较可能〕</p>"
+    },
+    "location": {
+     "lat": 37.97,
+     "lon": 126.55,
+     "name": "明州→高丽",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Song%20dynasty%20ship&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "定都临安（南宋绍兴八年（1138））",
+     "text": "<p>南宋定都临安后，浙东运河成为连接都城与明州港的交通要道，货物和使节经运河往来于都城与海港之间。</p><p>〔依据：杭州网（2019）；运河史通论，需与专著核对；置信：较可能〕</p>"
+    },
+    "location": {
+     "lat": 30.23,
+     "lon": 120.17,
+     "name": "临安",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Southern%20Song%20Lin%27an&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "八字桥重建（南宋宝祐四年（1256））",
+     "text": "<p>八字桥是绍兴古城水网中的南宋石桥，桥柱题刻记其于宝祐年间重建，2014年作为大运河遗产点列入世界遗产。</p><p>〔依据：桥柱题刻（待核）；大运河世界遗产名录；置信：较可能〕</p>"
+    },
+    "location": {
+     "lat": 30.003,
+     "lon": 120.59,
+     "name": "八字桥",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Bazi%20Bridge%20Shaoxing&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "永丰库的瓷器与波斯陶片（元代）",
+     "text": "<p>元代仓储遗址永丰库出土国内各大窑口瓷器和海外波斯陶片，见证明州（庆元）港的对外贸易。2006年列为全国重点文物保护单位。</p><p>〔依据：中国社会科学网（2025）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 29.872,
+     "lon": 121.546,
+     "name": "永丰库",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Yongfeng%20Warehouse%20Ningbo&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "过塘行：钱塘江与运河之间的转运（清代）",
+     "text": "<p>货物在西兴由钱塘江转入浙东运河，过塘行专门代办转运。码头是大运河杭州段的世界遗产点。</p><p>〔依据：杭州网《大运河申遗进入冲刺》（2013）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 30.213,
+     "lon": 120.221,
+     "name": "西兴过塘行码头",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Xixing%20Guotang&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "辑里湖丝赴伦敦（1851年）",
+     "text": "<p>常见说法认为，湖州南浔辑里湖丝在1851年伦敦万国博览会上获奖。此说须与博览会获奖名录核对。</p><p>〔依据：常见说法，待核；置信：待考〕</p>"
+    },
+    "location": {
+     "lat": 51.503,
+     "lon": -0.165,
+     "name": "伦敦",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Great%20Exhibition%201851&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "庆安会馆（清咸丰三年（1853））",
+     "text": "<p>庆安会馆是宁波船帮会馆兼天后宫，是大运河宁波段的核心遗产，也是海上丝绸之路的重要遗存。建成年份待核。</p><p>〔依据：中国社会科学网（2025）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 29.877,
+     "lon": 121.558,
+     "name": "庆安会馆",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Qing%27an%20Assembly%20Hall%20Ningbo&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "蚕桑丝织技艺列入人类非遗（2009年）",
+     "text": "<p>“中国传统蚕桑丝织技艺”列入联合国教科文组织人类非物质文化遗产代表作名录，杭州、湖州等地是重要传承地。</p><p>〔依据：联合国教科文组织非遗名录（2009）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 30.226,
+     "lon": 120.161,
+     "name": "中国丝绸博物馆",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=China%20National%20Silk%20Museum&title=Special:MediaSearch&type=image"
+    }
+   },
+   {
+    "text": {
+     "headline": "中国大运河列入世界遗产（2014年6月22日）",
+     "text": "<p>中国大运河列入《世界遗产名录》，浙东运河作为大运河的组成部分一同列入。运河在宁波三江口与甬江相接，通向大海。</p><p>〔依据：杭州网（2019）；置信：实证〕</p>"
+    },
+    "location": {
+     "lat": 29.874,
+     "lon": 121.553,
+     "name": "宁波三江口",
+     "line": true
+    },
+    "media": {
+     "url": "",
+     "credit": "",
+     "caption": "图片待选：https://commons.wikimedia.org/w/index.php?search=Grand%20Canal%20China&title=Special:MediaSearch&type=image"
+    }
+   }
+  ]
+ }
+}
