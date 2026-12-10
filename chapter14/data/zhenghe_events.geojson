@@ -1,0 +1,997 @@
+{
+ "type": "FeatureCollection",
+ "name": "zhenghe_voyages_events",
+ "crs_note": "WGS 84 (EPSG:4326); modern reference points",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.78,
+     32.06
+    ]
+   },
+   "properties": {
+    "event_id": "E01",
+    "voyage": 1,
+    "order": 1,
+    "date_text": "永乐三年六月己卯（1405-07-11）",
+    "date_iso": "1405-07-11",
+    "date_precision": "日",
+    "place_id": "P01",
+    "place": "南京（明京师）",
+    "modern_place": "江苏南京",
+    "route_type": "节点",
+    "characters": "C01;C03;C04",
+    "event_type": "诏令",
+    "title": "永乐帝敕命出使西洋",
+    "text": "永乐帝命郑和、王景弘等率船队“通使西洋”，七下西洋由此开端。",
+    "source": "《明史·郑和传》；《明太宗实录》",
+    "emotion": "庄严/期待",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Jinghai_Si_-_Zheng_He_Memorial_Hall_-_P1070465.JPG"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.735,
+     32.072
+    ]
+   },
+   "properties": {
+    "event_id": "E02",
+    "voyage": 1,
+    "order": 2,
+    "date_text": "永乐三年秋（1405年秋）",
+    "date_iso": "1405-09-01",
+    "date_precision": "季",
+    "place_id": "P02",
+    "place": "龙江宝船厂",
+    "modern_place": "南京宝船厂遗址公园",
+    "route_type": "节点",
+    "characters": "C03",
+    "event_type": "造船",
+    "title": "宝船出龙江",
+    "text": "龙江宝船厂建造的大型海船驶出长江。宝船尺度史载“长四十四丈”，学界对其真实规模仍有争议。",
+    "source": "《明史·郑和传》；南京宝船厂遗址考古",
+    "emotion": "期待",
+    "intensity": 2,
+    "emotion_subject": "教学阐释",
+    "certainty": "较可能",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/79/Nanjing_Treasure_Boat_-_P1070978.JPG"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.302,
+     31.512
+    ]
+   },
+   "properties": {
+    "event_id": "E03",
+    "voyage": 1,
+    "order": 3,
+    "date_text": "永乐三年冬（1405年冬）",
+    "date_iso": "1405-11-01",
+    "date_precision": "季",
+    "place_id": "P03",
+    "place": "刘家港",
+    "modern_place": "江苏太仓浏河镇",
+    "route_type": "实证",
+    "characters": "C03;C04",
+    "event_type": "集结",
+    "title": "刘家港集结出海",
+    "text": "船队在太仓刘家港集结，首航宝船六十二艘、将士二万七千八百余人。",
+    "source": "《明史·郑和传》；刘家港天妃宫碑",
+    "emotion": "庄严/期待",
+    "intensity": 3,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.52,
+     25.96
+    ]
+   },
+   "properties": {
+    "event_id": "E04",
+    "voyage": 1,
+    "order": 4,
+    "date_text": "1405年冬—1406年初",
+    "date_iso": "1405-12-15",
+    "date_precision": "月",
+    "place_id": "P04",
+    "place": "长乐太平港",
+    "modern_place": "福建福州长乐区",
+    "route_type": "实证",
+    "characters": "C03",
+    "event_type": "候风",
+    "title": "长乐太平港候风开洋",
+    "text": "船队南下福建长乐太平港，等待东北季风，再由闽江口五虎门驶向外洋。",
+    "source": "《天妃灵应之记》碑；Treasure voyages 综述",
+    "emotion": "期待",
+    "intensity": 1,
+    "emotion_subject": "教学阐释",
+    "certainty": "较可能",
+    "core": "Y",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     109.11,
+     13.88
+    ]
+   },
+   "properties": {
+    "event_id": "E05",
+    "voyage": 1,
+    "order": 5,
+    "date_text": "1406年",
+    "date_iso": "1406-01-15",
+    "date_precision": "年",
+    "place_id": "P06",
+    "place": "占城",
+    "modern_place": "越南归仁附近（毗阇耶故地）",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "抵达",
+    "title": "首站占城",
+    "text": "船队抵达占城，这里是此后历次航行南下的第一站。",
+    "source": "马欢《瀛涯胜览》“占城国”条",
+    "emotion": "友好/交流",
+    "intensity": 1,
+    "emotion_subject": "史书叙述",
+    "certainty": "较可能",
+    "core": "N",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Mao_Kun_map_-_Singapore.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     112.06,
+     -6.9
+    ]
+   },
+   "properties": {
+    "event_id": "E06",
+    "voyage": 1,
+    "order": 6,
+    "date_text": "1406年",
+    "date_iso": "1406-06-01",
+    "date_precision": "年",
+    "place_id": "P07",
+    "place": "爪哇（满者伯夷）",
+    "modern_place": "印尼东爪哇杜板（Tuban）",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "冲突",
+    "title": "爪哇内战中的使团遇害",
+    "text": "爪哇东西二王交战，明朝使团随员在战乱中遇害；此后爪哇遣使谢罪，以黄金赔偿。",
+    "source": "《明史·外国传·爪哇》；Treasure voyages 综述",
+    "emotion": "紧张/冲突",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "较可能",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.78,
+     11.25
+    ]
+   },
+   "properties": {
+    "event_id": "E07",
+    "voyage": 1,
+    "order": 7,
+    "date_text": "1406—1407年",
+    "date_iso": "1406-12-01",
+    "date_precision": "年",
+    "place_id": "P13",
+    "place": "古里",
+    "modern_place": "印度科泽科德（Kozhikode）",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "抵达",
+    "title": "抵达古里",
+    "text": "船队抵达印度西南海岸的古里，这是前三次航行的终点。",
+    "source": "《明史·外国传·古里》；《瀛涯胜览》",
+    "emotion": "惊奇",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "较可能",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     104.76,
+     -2.99
+    ]
+   },
+   "properties": {
+    "event_id": "E08",
+    "voyage": 1,
+    "order": 8,
+    "date_text": "永乐五年（1407）",
+    "date_iso": "1407-03-01",
+    "date_precision": "年",
+    "place_id": "P08",
+    "place": "旧港",
+    "modern_place": "印尼巨港（Palembang）",
+    "route_type": "实证",
+    "characters": "C03;C10",
+    "event_type": "冲突",
+    "title": "旧港擒陈祖义",
+    "text": "归航途中，船队在旧港击败陈祖义的武装，将其擒获押解回国。",
+    "source": "《明史·郑和传》",
+    "emotion": "紧张/冲突",
+    "intensity": 3,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Mao_Kun_map_-_Singapore.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.78,
+     32.06
+    ]
+   },
+   "properties": {
+    "event_id": "E09",
+    "voyage": 1,
+    "order": 9,
+    "date_text": "永乐五年九月（1407-10-02）",
+    "date_iso": "1407-10-02",
+    "date_precision": "日",
+    "place_id": "P01",
+    "place": "南京（明京师）",
+    "modern_place": "江苏南京",
+    "route_type": "节点",
+    "characters": "C01;C03;C10",
+    "event_type": "归国",
+    "title": "首航归国复命",
+    "text": "船队返回南京复命，陈祖义伏诛。首航历时约两年。",
+    "source": "《明太宗实录》；Treasure voyages 综述",
+    "emotion": "庄严",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.78,
+     11.25
+    ]
+   },
+   "properties": {
+    "event_id": "E10",
+    "voyage": 2,
+    "order": 10,
+    "date_text": "1408—1409年",
+    "date_iso": "1408-06-01",
+    "date_precision": "年",
+    "place_id": "P13",
+    "place": "古里",
+    "modern_place": "印度科泽科德（Kozhikode）",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "外交",
+    "title": "册封古里国王并立碑",
+    "text": "第二次航行中，明朝册封古里国王并在当地立碑纪事。郑和是否亲行本次航行，学界有不同意见。",
+    "source": "《明史·外国传·古里》；Treasure voyages 综述",
+    "emotion": "友好/交流",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "较可能",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     80.22,
+     6.03
+    ]
+   },
+   "properties": {
+    "event_id": "E11",
+    "voyage": 3,
+    "order": 11,
+    "date_text": "碑署永乐七年二月（1409），约1410年竖立",
+    "date_iso": "1410-01-15",
+    "date_precision": "年",
+    "place_id": "P11",
+    "place": "锡兰山（别罗里）",
+    "modern_place": "斯里兰卡加勒（Galle）",
+    "route_type": "实证",
+    "characters": "C03;C04",
+    "event_type": "立碑",
+    "title": "加勒“布施锡兰山佛寺碑”",
+    "text": "船队在锡兰山布施佛寺并立碑，碑文以汉文、泰米尔文、波斯文三种文字写成，1911年在加勒发现，现藏科伦坡国家博物馆。",
+    "source": "碑刻原物；Treasure voyages 综述",
+    "emotion": "友好/交流",
+    "intensity": 3,
+    "emotion_subject": "碑文叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Gall_Trilingual_Inscription.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     79.92,
+     6.89
+    ]
+   },
+   "properties": {
+    "event_id": "E12",
+    "voyage": 3,
+    "order": 12,
+    "date_text": "永乐九年（1411）",
+    "date_iso": "1411-01-15",
+    "date_precision": "年",
+    "place_id": "P12",
+    "place": "锡兰山王城",
+    "modern_place": "斯里兰卡科特（Kotte）",
+    "route_type": "实证",
+    "characters": "C03;C11",
+    "event_type": "冲突",
+    "title": "锡兰山之役",
+    "text": "锡兰山统治者亚烈苦奈儿与船队冲突。郑和率约二千人攻入王城，俘获亚烈苦奈儿及其家属。",
+    "source": "《明史·郑和传》；Treasure voyages 综述",
+    "emotion": "紧张/冲突",
+    "intensity": 3,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.78,
+     32.06
+    ]
+   },
+   "properties": {
+    "event_id": "E13",
+    "voyage": 3,
+    "order": 13,
+    "date_text": "永乐九年六月（1411-07-06）",
+    "date_iso": "1411-07-06",
+    "date_precision": "日",
+    "place_id": "P01",
+    "place": "南京（明京师）",
+    "modern_place": "江苏南京",
+    "route_type": "节点",
+    "characters": "C01;C03;C11",
+    "event_type": "归国",
+    "title": "献俘与释放",
+    "text": "船队返京献俘。永乐帝赦免亚烈苦奈儿，送其回国，另立新王。",
+    "source": "《明太宗实录》；Treasure voyages 综述",
+    "emotion": "庄严",
+    "intensity": 1,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     102.25,
+     2.19
+    ]
+   },
+   "properties": {
+    "event_id": "E14",
+    "voyage": 4,
+    "order": 14,
+    "date_text": "1413年冬—1414年",
+    "date_iso": "1414-02-01",
+    "date_precision": "年",
+    "place_id": "P09",
+    "place": "满剌加",
+    "modern_place": "马来西亚马六甲",
+    "route_type": "实证",
+    "characters": "C03;C07",
+    "event_type": "中转",
+    "title": "满剌加“官厂”",
+    "text": "马欢首次随行担任通事。他记载船队在满剌加设立仓储“官厂”，分䑸船只在此汇合候风。",
+    "source": "马欢《瀛涯胜览》“满剌加国”条",
+    "emotion": "友好/交流",
+    "intensity": 2,
+    "emotion_subject": "游记叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/c9/%E9%A9%AC%E5%85%AD%E7%94%B2%E4%B8%89%E5%AE%9D%E5%BA%99.JPG"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     56.46,
+     27.07
+    ]
+   },
+   "properties": {
+    "event_id": "E15",
+    "voyage": 4,
+    "order": 15,
+    "date_text": "约1414年",
+    "date_iso": "1414-09-01",
+    "date_precision": "年",
+    "place_id": "P14",
+    "place": "忽鲁谟斯",
+    "modern_place": "伊朗霍尔木兹岛",
+    "route_type": "示意",
+    "characters": "C03;C07",
+    "event_type": "抵达",
+    "title": "首达忽鲁谟斯",
+    "text": "船队首次越过古里，抵达波斯湾口的忽鲁谟斯。",
+    "source": "《瀛涯胜览》“忽鲁谟斯国”条；Treasure voyages 综述",
+    "emotion": "惊奇",
+    "intensity": 3,
+    "emotion_subject": "游记叙述",
+    "certainty": "较可能",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     90.6,
+     23.64
+    ]
+   },
+   "properties": {
+    "event_id": "E16",
+    "voyage": 4,
+    "order": 16,
+    "date_text": "永乐十二年（1414）",
+    "date_iso": "1414-09-20",
+    "date_precision": "年",
+    "place_id": "P15",
+    "place": "榜葛剌",
+    "modern_place": "孟加拉国索纳尔冈（Sonargaon）",
+    "route_type": "示意",
+    "characters": "C13",
+    "event_type": "朝贡",
+    "title": "榜葛剌贡“麒麟”",
+    "text": "榜葛剌使团携长颈鹿入贡，朝野以为祥瑞“麒麟”，沈度作《瑞应麒麟图》。",
+    "source": "沈度《瑞应麒麟图》题记",
+    "emotion": "惊奇",
+    "intensity": 3,
+    "emotion_subject": "画作题颂",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Tribute_Giraffe_with_Attendant.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.15,
+     5.17
+    ]
+   },
+   "properties": {
+    "event_id": "E17",
+    "voyage": 4,
+    "order": 17,
+    "date_text": "永乐十三年（1415）",
+    "date_iso": "1415-03-01",
+    "date_precision": "年",
+    "place_id": "P10",
+    "place": "苏门答剌",
+    "modern_place": "印尼亚齐洛克肖马韦附近（须文答剌—巴赛）",
+    "route_type": "实证",
+    "characters": "C03;C12",
+    "event_type": "冲突",
+    "title": "苏门答剌擒苏干剌",
+    "text": "船队在苏门答剌击败叛乱首领苏干剌，将其擒获，押回京师处决。",
+    "source": "《明史·郑和传》；Treasure voyages 综述",
+    "emotion": "紧张/冲突",
+    "intensity": 3,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.78,
+     32.06
+    ]
+   },
+   "properties": {
+    "event_id": "E18",
+    "voyage": 4,
+    "order": 18,
+    "date_text": "永乐十三年七月（1415-08-12）",
+    "date_iso": "1415-08-12",
+    "date_precision": "日",
+    "place_id": "P01",
+    "place": "南京（明京师）",
+    "modern_place": "江苏南京",
+    "route_type": "节点",
+    "characters": "C03",
+    "event_type": "归国",
+    "title": "第四次归国",
+    "text": "船队返回南京，同行有多国使臣。",
+    "source": "Treasure voyages 综述",
+    "emotion": "庄严",
+    "intensity": 1,
+    "emotion_subject": "教学阐释",
+    "certainty": "可确认",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.622,
+     24.919
+    ]
+   },
+   "properties": {
+    "event_id": "E19",
+    "voyage": 5,
+    "order": 19,
+    "date_text": "永乐十五年五月十六日（1417）",
+    "date_iso": "1417-06-01",
+    "date_precision": "日",
+    "place_id": "P05",
+    "place": "泉州",
+    "modern_place": "福建泉州灵山圣墓",
+    "route_type": "实证",
+    "characters": "C03",
+    "event_type": "祭祀",
+    "title": "泉州灵山圣墓行香",
+    "text": "出发前，郑和在泉州灵山圣墓行香祈求平安，当地立有行香碑记其事。",
+    "source": "泉州灵山圣墓郑和行香碑",
+    "emotion": "庄严",
+    "intensity": 2,
+    "emotion_subject": "碑文叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Lingshan_Islamic_Cemetery_-_two_worthies_-_Zheng_He_stele_-_explanation_-_DSCF8420.JPG"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     45.34,
+     2.04
+    ]
+   },
+   "properties": {
+    "event_id": "E20",
+    "voyage": 5,
+    "order": 20,
+    "date_text": "约1418年",
+    "date_iso": "1418-03-01",
+    "date_precision": "年",
+    "place_id": "P16",
+    "place": "木骨都束",
+    "modern_place": "索马里摩加迪沙",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "抵达",
+    "title": "首达东非木骨都束",
+    "text": "船队抵达东非木骨都束，这是七下西洋第一次到达非洲。",
+    "source": "《明史·外国传》；Treasure voyages 综述",
+    "emotion": "惊奇",
+    "intensity": 3,
+    "emotion_subject": "教学阐释",
+    "certainty": "较可能",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Mao_Kun_map_-_Ceylon%2C_Africa.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     40.12,
+     -3.22
+    ]
+   },
+   "properties": {
+    "event_id": "E21",
+    "voyage": 5,
+    "order": 21,
+    "date_text": "约1418年",
+    "date_iso": "1418-05-01",
+    "date_precision": "年",
+    "place_id": "P17",
+    "place": "麻林",
+    "modern_place": "肯尼亚马林迪",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "外交",
+    "title": "护送麻林使臣",
+    "text": "船队护送东非麻林等国使臣回国。东非沿岸遗址出土的明代瓷器，被认为与此次航行有关。",
+    "source": "Treasure voyages 综述；东非考古报告",
+    "emotion": "友好/交流",
+    "intensity": 2,
+    "emotion_subject": "教学阐释",
+    "certainty": "较可能",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     45.03,
+     12.79
+    ]
+   },
+   "properties": {
+    "event_id": "E22",
+    "voyage": 5,
+    "order": 22,
+    "date_text": "1419年1月",
+    "date_iso": "1419-01-15",
+    "date_precision": "月",
+    "place_id": "P18",
+    "place": "阿丹",
+    "modern_place": "也门亚丁",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "抵达",
+    "title": "中国船至阿丹",
+    "text": "阿拉伯史料记载，1419年1月中国船只抵达亚丁海岸。",
+    "source": "阿拉伯史料（据 Treasure voyages 综述）",
+    "emotion": "惊奇",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "较可能",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     97.15,
+     5.17
+    ]
+   },
+   "properties": {
+    "event_id": "E23",
+    "voyage": 6,
+    "order": 23,
+    "date_text": "1421—1422年",
+    "date_iso": "1421-09-01",
+    "date_precision": "年",
+    "place_id": "P10",
+    "place": "苏门答剌",
+    "modern_place": "印尼亚齐洛克肖马韦附近（须文答剌—巴赛）",
+    "route_type": "实证",
+    "characters": "C03;C06",
+    "event_type": "外交",
+    "title": "护送十六国使臣并分䑸",
+    "text": "船队护送十六国使臣回国，在苏门答剌分为数䑸，周满率分䑸前往阿丹。",
+    "source": "《明史·郑和传》；Treasure voyages 综述",
+    "emotion": "友好/交流",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "较可能",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.78,
+     32.06
+    ]
+   },
+   "properties": {
+    "event_id": "E24",
+    "voyage": 6,
+    "order": 24,
+    "date_text": "永乐二十二年（1424）",
+    "date_iso": "1424-08-12",
+    "date_precision": "日",
+    "place_id": "P01",
+    "place": "南京（明京师）",
+    "modern_place": "江苏南京",
+    "route_type": "节点",
+    "characters": "C01;C03",
+    "event_type": "停航",
+    "title": "永乐帝驾崩，下西洋暂停",
+    "text": "永乐帝驾崩，新君下令停止下西洋。郑和后任南京守备。",
+    "source": "《明仁宗实录》；《明史·郑和传》",
+    "emotion": "哀思/告别",
+    "intensity": 2,
+    "emotion_subject": "教学阐释",
+    "certainty": "可确认",
+    "core": "N",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     118.78,
+     32.06
+    ]
+   },
+   "properties": {
+    "event_id": "E25",
+    "voyage": 7,
+    "order": 25,
+    "date_text": "宣德五年闰十二月（1431-01-19）",
+    "date_iso": "1431-01-19",
+    "date_precision": "日",
+    "place_id": "P01",
+    "place": "南京（明京师）",
+    "modern_place": "江苏南京",
+    "route_type": "节点",
+    "characters": "C02;C03;C04",
+    "event_type": "诏令",
+    "title": "宣德帝重启远航",
+    "text": "宣德帝下诏，郑和、王景弘再率船队自南京龙湾启航，开始第七次下西洋。",
+    "source": "祝允明《前闻记·下西洋》；Treasure voyages 综述",
+    "emotion": "期待",
+    "intensity": 2,
+    "emotion_subject": "史书叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Zheng_He%27s_Treasure_Ship_1.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.302,
+     31.512
+    ]
+   },
+   "properties": {
+    "event_id": "E26",
+    "voyage": 7,
+    "order": 26,
+    "date_text": "宣德六年（1431）",
+    "date_iso": "1431-03-01",
+    "date_precision": "年",
+    "place_id": "P03",
+    "place": "刘家港",
+    "modern_place": "江苏太仓浏河镇",
+    "route_type": "实证",
+    "characters": "C03;C04",
+    "event_type": "立碑",
+    "title": "刘家港立《通番事迹碑》",
+    "text": "船队在刘家港天妃宫立碑，记述前六次下西洋经历，祈求航行平安。",
+    "source": "《娄东刘家港天妃宫石刻通番事迹碑》",
+    "emotion": "庄严",
+    "intensity": 2,
+    "emotion_subject": "碑文叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     119.52,
+     25.96
+    ]
+   },
+   "properties": {
+    "event_id": "E27",
+    "voyage": 7,
+    "order": 27,
+    "date_text": "宣德六年冬（1431）",
+    "date_iso": "1431-12-01",
+    "date_precision": "季",
+    "place_id": "P04",
+    "place": "长乐太平港",
+    "modern_place": "福建福州长乐区",
+    "route_type": "实证",
+    "characters": "C03;C04",
+    "event_type": "立碑",
+    "title": "长乐立《天妃灵应之记》碑",
+    "text": "船队在长乐候风期间立碑，碑文概述七次下西洋的经历，是研究航次的重要一手材料，现存长乐郑和史迹陈列馆。",
+    "source": "《天妃灵应之记》碑",
+    "emotion": "庄严",
+    "intensity": 3,
+    "emotion_subject": "碑文叙述",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": ""
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     39.83,
+     21.42
+    ]
+   },
+   "properties": {
+    "event_id": "E28",
+    "voyage": 7,
+    "order": 28,
+    "date_text": "约1432年",
+    "date_iso": "1432-08-01",
+    "date_precision": "年",
+    "place_id": "P19",
+    "place": "天方",
+    "modern_place": "沙特麦加",
+    "route_type": "示意",
+    "characters": "C05;C07",
+    "event_type": "抵达",
+    "title": "洪保分䑸遣人赴天方",
+    "text": "洪保率分䑸至榜葛剌，并遣马欢等人前往天方（麦加）。",
+    "source": "洪保墓志；马欢《瀛涯胜览》“天方国”条",
+    "emotion": "惊奇",
+    "intensity": 3,
+    "emotion_subject": "游记叙述",
+    "certainty": "较可能",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/2/29/Voyages_of_Zheng_He.png"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     75.78,
+     11.25
+    ]
+   },
+   "properties": {
+    "event_id": "E29",
+    "voyage": 7,
+    "order": 29,
+    "date_text": "宣德八年（1433）",
+    "date_iso": "1433-04-01",
+    "date_precision": "年",
+    "place_id": "P13",
+    "place": "古里",
+    "modern_place": "印度科泽科德（Kozhikode）",
+    "route_type": "示意",
+    "characters": "C03",
+    "event_type": "逝世",
+    "title": "郑和卒于归途",
+    "text": "一说郑和于1433年卒于古里一带，一说卒于1435年。南京牛首山现有郑和墓（衣冠冢）。",
+    "source": "《明史·郑和传》；学界考证",
+    "emotion": "哀思/告别",
+    "intensity": 3,
+    "emotion_subject": "教学阐释",
+    "certainty": "待考",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Zheng_He%27s_tomb%2C_Nanjing.jpg"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     121.302,
+     31.512
+    ]
+   },
+   "properties": {
+    "event_id": "E30",
+    "voyage": 7,
+    "order": 30,
+    "date_text": "宣德八年七月（1433-07-07；07-22复命）",
+    "date_iso": "1433-07-07",
+    "date_precision": "日",
+    "place_id": "P03",
+    "place": "刘家港",
+    "modern_place": "江苏太仓浏河镇",
+    "route_type": "节点",
+    "characters": "C02;C04",
+    "event_type": "归国",
+    "title": "船队归国，远航落幕",
+    "text": "船队回到太仓，7月22日复命。此后明朝不再组织如此规模的远洋航行。",
+    "source": "Treasure voyages 综述",
+    "emotion": "哀思/告别",
+    "intensity": 2,
+    "emotion_subject": "教学阐释",
+    "certainty": "可确认",
+    "core": "Y",
+    "media_url": "https://upload.wikimedia.org/wikipedia/commons/7/71/Treasure_Boat_Shipyard_-_map_relief_-_P1080081.JPG"
+   }
+  }
+ ]
+}
