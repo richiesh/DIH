@@ -22,9 +22,11 @@
 | `textbook/` | 第14章纸书核心版样章（PDF、Word） |
 | `data/` | 三个浙江数据集，各含 Excel、CSV、GeoJSON；运河丝路另有 StoryMapJS JSON |
 | `prompts/` | 提示词卡 P1—P6、浙江案例专用卡与人智协同日志模板 |
-| `templates/` | 参考实现：`leaflet_emotion_map.html`（徐霞客天台动态行迹图：播放时行迹逐段画出，情感曲线与八情绪雷达同步变化；替换其中 CSV 即可用于自己的项目） |
+| `templates/` | 参考实现：`leaflet_emotion_map.html`（徐霞客天台动态行迹图：播放时行迹逐段画出，情感曲线与八情绪雷达同步变化；替换其中 CSV 即可用于自己的项目；右上角“EN／中”一键切换英文，网址加 `?lang=en` 直接打开英文版；“♪ 配乐”播放原创配乐） |
 | `guides/` | 操作指南索引（StoryMapJS 步骤、演示视频位置） |
-| `web/` | 第14章互动教学网页（浙江案例版；离线打开 `web/index.html`） |
+| `web/` | 第14章互动教学网页（浙江案例版；离线打开 `web/index.html`；14.3 节迷你故事地图可中英切换） |
+| `video/` | 演示视频：徐霞客天台动态情感地图（中英双语，约50秒）、播放页 `index.html` 与样章二维码 |
+| `music/` | 原创背景音乐（五声音阶古琴风格，代码合成，CC0）及合成代码 |
 | `practice/zhenghe/` | 练习数据：郑和七下西洋 StoryMap 数据集、分步说明、演示视频、StoryMap 预览与情感地图 |
 | `advanced/` | 进阶与参考：QGIS、历史地图配准、地名辞典、长征动态地图、多智能体等 |
 
