@@ -353,7 +353,7 @@ cs.forEach(c=>{c.checked=!!S['st:'+c.dataset.k];c.addEventListener('change',()=>
 $$('textarea[data-q]').forEach(t=>{t.value=S['q:'+t.dataset.q]||'';t.addEventListener('input',()=>{S['q:'+t.dataset.q]=t.value;save()})});
 /* expand all */
 {let open=false;$('#xall').addEventListener('click',()=>{open=!open;$$('details.sub').forEach(d=>d.open=open);$('#xall').textContent=open?'收起全部':'展开全部'})}
-window.addEventListener('hashchange',()=>{const t=document.getElementById(location.hash.slice(1));const d=t&&t.closest('details');if(d)d.open=true});
+const openHash=()=>{const t=location.hash&&document.getElementById(location.hash.slice(1));const d=t&&t.closest('details');if(d){d.open=true;setTimeout(()=>t.scrollIntoView(),60)}};window.addEventListener('hashchange',openHash);openHash();
 /* footnotes */
 $$('.fn').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();$$('.fn.on').forEach(x=>x!==b&&x.classList.remove('on'));b.classList.toggle('on')}));
 document.addEventListener('click',()=>$$('.fn.on').forEach(x=>x.classList.remove('on')));

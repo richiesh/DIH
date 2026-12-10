@@ -9,6 +9,8 @@
 4. 点 **EN** 一键切换英文，播放不中断。地名、日期、摘句、情感标签都换成英文，文言原文始终保留。
 5. **♪ 配乐**：原创五声音阶古琴风格，代码合成，CC0（见 `../music/`）。
 
+**在线观看**：https://richiesh.github.io/DIH/chapter14/video/ （GitHub Pages）
+
 **对应样章**：图14-4 旁边和 14.3 节的二维码。
 **交互版**：`../web/index.html`（14.3 节“迷你故事地图”）和 `../templates/leaflet_emotion_map.html`（Leaflet 单文件模板，网址加 `?lang=en` 直接打开英文版）。
 
