@@ -94,7 +94,7 @@ function toggleMusic(btn,lbl){if(!BGM.ctx){const C=window.AudioContext||window.w
  BGM.on=!BGM.on;if(BGM.on)BGM.ctx.resume();const g=BGM.gain.gain,t=BGM.ctx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(BGM.on?.45:0,t+.8);
  btn.setAttribute('aria-pressed',BGM.on);btn.textContent=lbl(BGM.on)}
 // ---------- 1b. 双语与本地化（i18n）：界面词表 + 数据中的 *_en 列 ----------
-const HASEN=E.some(e=>e.title_en);let LANG=(new URLSearchParams(location.search).get('lang')==='en'&&HASEN)?'en':'zh';
+const HASEN=E.some(e=>e.title_en);let LANG='zh';try{if(new URLSearchParams(location.search).get('lang')==='en'&&HASEN)LANG='en'}catch(err){}
 const U={zh:{prev:'‹ 上一个',play:'▶ 播放',pause:'❚❚ 暂停',next:'下一个 ›',place:'地点',src:'依据',img:'查看配图（许可待核）',walked:'橙虚线＝已走（示意），灰线＝未到',legend:'图例',music:'♪ 配乐',musicOn:'♪ 配乐：开',musicT:'原创五声音阶古琴风格配乐（代码合成，CC0）',sent:'情感极性',p8note:'八种基本情绪（Plutchik），各0—3，教学编码。',curve:'情感强度曲线',radar:'八种基本情绪雷达图'},
  en:{prev:'‹ Prev',play:'▶ Play',pause:'❚❚ Pause',next:'Next ›',place:'Place',src:'Source',img:'View image (licence to check)',walked:'Orange = travelled (schematic); grey = ahead',legend:'Legend',music:'♪ Music',musicOn:'♪ Music: on',musicT:'Original pentatonic guqin-style music (synthesized in code, CC0)',sent:'Sentiment',p8note:'Eight basic emotions (Plutchik), each 0–3; teaching codes.',curve:'Emotion curve',radar:'Eight-emotion radar'}};
 const u=k=>U[LANG][k];
@@ -168,7 +168,7 @@ function setLang(l){LANG=l;document.documentElement.lang=l==='en'?'en':'zh-CN';
  document.getElementById('prev').textContent=u('prev');document.getElementById('next').textContent=u('next');document.getElementById('play').textContent=playing?u('pause'):u('play');
  document.getElementById('curve').setAttribute('aria-label',u('curve'));const mb=document.getElementById('music');mb.textContent=BGM.on?u('musicOn'):u('music');mb.title=u('musicT');if(lgDiv)lgDiv.innerHTML=legendHTML();
  markers.forEach((m,i)=>m.setTooltipContent(esc(tr(E[i],'title'))));renderCard();
- const q=new URLSearchParams(location.search);if(l==='en')q.set('lang','en');else q.delete('lang');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}
+ const q=new URLSearchParams(location.search);if(l==='en')q.set('lang','en');else q.delete('lang');try{if(/^https?:$/.test(location.protocol))history.replaceState(null,'',location.pathname+(q.toString()?'?'+q:'')+location.hash)}catch(err){/* 预览窗口或沙盒中不能改网址，忽略 */}}
 document.getElementById('music').onclick=function(){toggleMusic(this,on=>on?u('musicOn'):u('music'))};
 if(HASEN){const b=document.getElementById('lang');b.hidden=false;b.onclick=()=>setLang(LANG==='en'?'zh':'en')}
 new ResizeObserver(()=>drawCurve()).observe(document.getElementById('curve'));go(0);if(LANG==='en')setLang('en');
