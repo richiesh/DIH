@@ -533,4 +533,13 @@ const n=Object.keys(S.quiz).length,ok=Q.filter((q,i)=>S.quiz[i]===q[2]).length;$
 $('#quizL').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(!b)return;const i=+b.closest('.qi').dataset.i;if(S.quiz[i]!=null)return;S.quiz[i]=+b.dataset.j;save();paint()});
 $('#quizR').addEventListener('click',()=>{S.quiz={};save();paint()});paint()}
 }
-</script></body></html>
+</script><!-- DIH 助教入口：页面部署在自己的服务器上时自动出现；在 GitHub Pages 上需填写 DIH_ASSISTANT_URL -->
+<a id="dih-assistant-btn" target="_blank" rel="noopener" hidden style="position:fixed;right:18px;bottom:18px;z-index:9999;background:#8b1e2d;color:#fff;padding:10px 16px;border-radius:24px;font:600 14px/1.2 -apple-system,'PingFang SC','Microsoft YaHei',sans-serif;text-decoration:none;box-shadow:0 2px 8px rgba(0,0,0,.25)">💬 DIH 助教 · AI Tutor</a>
+<script>(function(){
+  var DIH_ASSISTANT_URL = ''; // 例如 'http://你的服务器IP/assistant/'，在 GitHub Pages 上显示按钮时填写
+  var b = document.getElementById('dih-assistant-btn');
+  var url = DIH_ASSISTANT_URL || (/^https?:$/.test(location.protocol) && !/github\.io$/.test(location.hostname) ? '/assistant/' : '');
+  if (!url) return;
+  b.href = url; b.hidden = false;
+})();</script>
+</body></html>

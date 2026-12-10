@@ -1,0 +1,14 @@
+[Unit]
+Description=DIH Assistant (textbook Q&A agent)
+After=network-online.target
+
+[Service]
+EnvironmentFile=/etc/dih-assistant.env
+WorkingDirectory=/opt/dih/chapter15/code/dih_assistant
+ExecStart=/usr/bin/python3 /opt/dih/chapter15/code/dih_assistant/server.py
+User=dih
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

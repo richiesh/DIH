@@ -42,18 +42,45 @@ python server.py
 | `ingest.py` | 建库：Word 按标题切分为知识块（约700字），CSV 导入为 `ds_*` 数据表 |
 | `server.py` | 检索、工具调用循环、网页接口 |
 | `web/index.html` | 学生端聊天页（答疑模式／引导模式） |
+| `deploy/` | 腾讯云一键部署：`setup.sh`、systemd 服务、Nginx 配置、配置文件模板 |
 | `dih.db` | 生成的 SQLite 数据库：`chunks` 知识块、`datasets` 数据表目录、`ds_*` 数据、`logs` 提问记录 |
 
 **两种模式**：答疑模式直接解答概念与操作；引导模式用于“思考与练习”和小组项目，只指出相关小节并给启发性提示，不直接给答案。
 
 **教师端**：`http://localhost:8000/api/stats?token=你的口令` 返回最近200条提问、命中小节和评价，可看出哪些小节学生问得最多。
 
-## 部署建议
+## 部署到腾讯云服务器（推荐）
+
+`deploy/` 里是一键部署脚本：服务器上的 Nginx 同时提供教材网页（如第14章互动网页）和 DIH 助教，第14章网页右下角会自动出现「💬 DIH 助教」按钮。
+
+1. 腾讯云控制台 → 云服务器／轻量应用服务器 → 防火墙（安全组）放行 **TCP 80**。
+2. 用控制台的「登录」（OrcaTerm）或 SSH 登录服务器，运行：
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/richiesh/DIH/main/chapter15/code/dih_assistant/deploy/setup.sh -o setup.sh
+   sudo bash setup.sh
+   ```
+   GitHub 访问慢时，可先把仓库 zip 上传到服务器，解压到 `/opt/dih`，再运行 `sudo bash /opt/dih/chapter15/code/dih_assistant/deploy/setup.sh`。
+3. 填写密钥和教师口令（只保存在服务器上，不要发到聊天或提交到仓库）：
+   ```bash
+   sudo nano /etc/dih-assistant.env
+   sudo systemctl restart dih-assistant
+   ```
+4. 打开 `http://服务器公网IP/chapter14/web/`（教材网页）和 `http://服务器公网IP/assistant/`（DIH 助教）。
+
+| 项目 | 说明 |
+|---|---|
+| 更新 | 仓库有新内容后再运行一次 `sudo bash setup.sh`：拉取、重建知识库、重启 |
+| 日志 | `sudo journalctl -u dih-assistant -f` |
+| 防刷 | Nginx 限制每个 IP 每分钟 10 次提问，超出时页面提示稍后再试 |
+| 安全 | 数据库在 `/var/lib/dih-assistant/`，配置在 `/etc/dih-assistant.env`，均不在网站目录；`.git`、`.env`、`.db` 文件禁止访问 |
+| 域名与 HTTPS | 用域名访问中国内地服务器需先完成 ICP 备案；备案后把 `nginx-dih.conf` 的 `server_name` 改为域名并申请证书。只用公网 IP 访问时无需域名 |
+| GitHub 上的网页 | 在 GitHub Pages 上，按钮默认隐藏；在 `chapter14/web/index.html` 末尾把 `DIH_ASSISTANT_URL` 填为 `http://服务器IP/assistant/` 即可显示 |
+
+## 其他部署方式
 
 | 场景 | 做法 | 成本 |
 |---|---|---|
 | 课堂演示 | 教师笔记本运行，学生连同一 Wi-Fi 访问 `http://教师IP:8000` | 只付大模型调用费 |
-| 整学期使用 | 国内云轻量服务器（阿里云、腾讯云等）运行 `python server.py`，可加 Nginx 与 HTTPS | 服务器年费＋调用费 |
 | 零代码替代 | 把教材与数据上传到 Dify（可自部署）、扣子 Coze、腾讯元器等平台的知识库 | 平台计费 |
 
 ## 注意
