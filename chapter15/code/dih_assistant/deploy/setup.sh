@@ -46,11 +46,11 @@ IP=$(curl -s --max-time 3 http://metadata.tencentyun.com/latest/meta-data/public
 echo
 echo "部署完成。"
 echo "  教材网页：http://$IP/chapter14/web/"
-echo "  DIH 助教：http://$IP/assistant/"
+echo "  DIH 助教：http://$IP/   （域名生效后：https://dih.dhshubs.com/）"
 if [ "${FIRST_RUN:-0}" = 1 ]; then
   echo
   echo "下一步：填写 DeepSeek 密钥和教师口令"
   echo "  sudo nano /etc/dih-assistant.env"
   echo "  sudo systemctl restart dih-assistant"
 fi
-echo "腾讯云控制台的防火墙（安全组）需放行 TCP 80 端口。"
+echo "腾讯云控制台的防火墙（安全组）需放行 TCP 80 和 443 端口；域名 dih.dhshubs.com 需解析到 $IP。"

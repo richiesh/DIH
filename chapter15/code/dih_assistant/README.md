@@ -51,9 +51,9 @@ python server.py
 
 ## 部署到腾讯云服务器（推荐）
 
-`deploy/` 里是一键部署脚本：服务器上的 Nginx 同时提供教材网页（如第14章互动网页）和 DIH 助教，第14章网页右下角会自动出现「💬 DIH 助教」按钮。
+`deploy/` 里是一键部署脚本：服务器上的 Nginx 在 `dih.dhshubs.com` 首页提供 DIH 助教，同时提供教材网页（如 `/chapter14/web/`）。第14章网页右下角的「💬 DIH 助教」按钮指向 `https://dih.dhshubs.com/`。
 
-1. 腾讯云控制台 → 云服务器／轻量应用服务器 → 防火墙（安全组）放行 **TCP 80**。
+1. 腾讯云控制台 → 云服务器／轻量应用服务器 → 防火墙（安全组）放行 **TCP 80 和 443**。
 2. 用控制台的「登录」（OrcaTerm）或 SSH 登录服务器，运行：
    ```bash
    curl -fsSL https://raw.githubusercontent.com/richiesh/DIH/main/chapter15/code/dih_assistant/deploy/setup.sh -o setup.sh
@@ -65,7 +65,8 @@ python server.py
    sudo nano /etc/dih-assistant.env
    sudo systemctl restart dih-assistant
    ```
-4. 打开 `http://服务器公网IP/chapter14/web/`（教材网页）和 `http://服务器公网IP/assistant/`（DIH 助教）。
+4. 在域名服务商处把 `dih.dhshubs.com` 解析（A 记录）到服务器公网 IP，并按 `deploy/nginx-dih.conf` 开头的说明配置 HTTPS。
+5. 打开 `https://dih.dhshubs.com/`（DIH 助教）和 `https://dih.dhshubs.com/chapter14/web/`（第14章网页）。域名生效前可先用 `http://服务器公网IP/` 测试。
 
 | 项目 | 说明 |
 |---|---|
@@ -73,8 +74,8 @@ python server.py
 | 日志 | `sudo journalctl -u dih-assistant -f` |
 | 防刷 | Nginx 限制每个 IP 每分钟 10 次提问，超出时页面提示稍后再试 |
 | 安全 | 数据库在 `/var/lib/dih-assistant/`，配置在 `/etc/dih-assistant.env`，均不在网站目录；`.git`、`.env`、`.db` 文件禁止访问 |
-| 域名与 HTTPS | 用域名访问中国内地服务器需先完成 ICP 备案；备案后把 `nginx-dih.conf` 的 `server_name` 改为域名并申请证书。只用公网 IP 访问时无需域名 |
-| GitHub 上的网页 | 在 GitHub Pages 上，按钮默认隐藏；在 `chapter14/web/index.html` 末尾把 `DIH_ASSISTANT_URL` 填为 `http://服务器IP/assistant/` 即可显示 |
+| 域名与 HTTPS | 用域名访问中国内地服务器需先完成 ICP 备案；`nginx-dih.conf` 已写好 `server_name dih.dhshubs.com`，备案和解析完成后申请证书即可 |
+| 更换地址 | 改 `chapter14/web/index.html` 末尾的 `DIH_ASSISTANT_URL` |
 
 ## 其他部署方式
 
