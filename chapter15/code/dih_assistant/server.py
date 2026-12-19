@@ -19,6 +19,7 @@ API_KEY = os.environ.get('LLM_API_KEY', '')
 MODEL = os.environ.get('LLM_MODEL', 'deepseek-chat')
 TEACHER_TOKEN = os.environ.get('TEACHER_TOKEN', '')
 PORT = int(os.environ.get('PORT', 8000))
+HOST = os.environ.get('HOST', '0.0.0.0')  # 云服务器上配合 Nginx 时设为 127.0.0.1
 MAX_TOOL_ROUNDS = 4
 
 # ---------------------------------------------------------------- 检索（RAG）
@@ -246,4 +247,4 @@ if __name__ == '__main__':
     if INDEX is None:
         raise SystemExit('找不到 dih.db，请先运行 python ingest.py <DIH仓库路径>')
     print(f'DIH 助教已启动：http://localhost:{PORT}  模型：{MODEL if API_KEY else "离线检索模式"}  知识块：{len(INDEX.docs)}')
-    ThreadingHTTPServer(('0.0.0.0', PORT), Handler).serve_forever()
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
